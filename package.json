@@ -1,0 +1,23 @@
+{
+  "name": "marochistoire",
+  "version": "1.0.0",
+  "description": "Maroc, terre de rencontres — Carnet de voyage 2030",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nephtou/mus-e_maroc.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Nephtou/mus-e_maroc/issues"
+  },
+  "homepage": "https://github.com/Nephtou/mus-e_maroc#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
