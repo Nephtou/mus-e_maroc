@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f0">
+  <meta name="description" content="Explorez les arts marocains — musique, danse, cinéma, peinture et caftan — par période historique et par région.">
+  <title>Les arts du Maroc — Maroc, terre de rencontres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f8f6f0;
+      --ink: #1d2922;
+      --muted: #72766d;
+      --green: #164b38;
+      --rust: #b94d35;
+      --gold: #d3aa67;
+      --line: rgba(29, 41, 34, .13);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+      --page-width: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .wrap { width: min(var(--page-width), calc(100% - 72px)); margin-inline: auto; }
+    .skip-link { position: fixed; top: 10px; left: 10px; z-index: 10; padding: 12px 16px; transform: translateY(-150%); background: white; color: var(--green); }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header { position: absolute; z-index: 2; inset: 0 0 auto; color: #fff; }
+    .nav-bar { min-height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.25); }
+    .brand { display: inline-flex; gap: 12px; align-items: center; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.72); border-radius: 50%; color: var(--gold); font-family: var(--serif); font-size: 19px; }
+    .brand-name { font-family: var(--serif); font-size: 18px; letter-spacing: .01em; }
+    .brand-name span { display: block; margin-top: 2px; font-family: var(--sans); font-size: 9px; letter-spacing: .22em; text-transform: uppercase; opacity: .76; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { color: rgba(255,255,255,.91); font-size: 12px; font-weight: 500; }
+    .nav-links a:hover { color: #e8c78f; }
+    .nav-cta { padding: 11px 17px; border: 1px solid rgba(255,255,255,.67); border-radius: 2px; font-size: 11px !important; }
+    .menu-toggle { display: none; padding: 10px 0 10px 10px; border: 0; background: transparent; color: white; font: inherit; cursor: pointer; }
+    .hero { position: relative; min-height: 540px; display: flex; align-items: end; overflow: hidden; padding: 150px 0 75px; background: #394334; color: white; }
+    .hero::before, .hero::after { position: absolute; inset: 0; content: ""; }
+    .hero::before { background: url("https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=2200&q=85") center 48% / cover no-repeat; }
+    .hero::after { background: linear-gradient(90deg, rgba(14,29,25,.79), rgba(19,31,25,.4) 60%, rgba(19,31,25,.12)), linear-gradient(0deg, rgba(18,30,24,.57), transparent 55%); }
+    .hero-content { position: relative; z-index: 1; }
+    .eyebrow, .section-label { margin: 0 0 17px; font-size: 10px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    .eyebrow { display: flex; align-items: center; gap: 11px; }
+    .eyebrow::before { width: 27px; height: 1px; background: var(--gold); content: ""; }
+    .hero h1 { max-width: 800px; margin: 23px 0 17px; font-family: var(--serif); font-size: clamp(54px, 8vw, 92px); font-weight: 400; letter-spacing: -.055em; line-height: 1; }
+    .hero h1 em { color: #e5c28a; font-weight: 400; }
+    .hero-intro { max-width: 570px; margin: 0; color: rgba(255,255,255,.85); font-size: 14px; line-height: 1.8; }
+    .arts-section { padding: 82px 0 100px; }
+    .section-label { color: var(--rust); }
+    .section-heading { max-width: 720px; margin: 0 0 18px; font-family: var(--serif); font-size: clamp(39px, 5vw, 58px); font-weight: 400; letter-spacing: -.04em; line-height: 1.12; }
+    .section-heading em { color: var(--green); font-weight: 400; }
+    .intro-copy { max-width: 720px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .explore-links { display: flex; flex-wrap: wrap; gap: 9px; margin: 28px 0 38px; }
+    .explore-links a { padding: 9px 13px; border: 1px solid var(--line); border-radius: 99px; color: var(--green); font-size: 11px; font-weight: 600; }
+    .explore-links a:hover { border-color: var(--green); background: var(--green); color: white; }
+    .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 14px; align-items: end; padding: 22px; background: #eeece4; }
+    .filter-field { display: grid; gap: 8px; }
+    .filter-field label { font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+    .filter-field select { width: 100%; min-height: 43px; padding: 0 11px; border: 1px solid rgba(29,41,34,.22); border-radius: 0; background: var(--paper); color: var(--ink); font: inherit; font-size: 12px; }
+    .reset-button { min-height: 43px; padding: 0 15px; border: 1px solid var(--green); background: var(--green); color: white; cursor: pointer; font-size: 11px; font-weight: 700; }
+    .reset-button:hover { background: transparent; color: var(--green); }
+    .results-count { min-height: 20px; margin: 18px 0; color: var(--muted); font-size: 11px; }
+    .arts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .art-card { min-height: 270px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); background: rgba(255,255,255,.35); }
+    .art-card[hidden] { display: none; }
+    .art-image { height: 190px; margin: 0; overflow: hidden; background: #e9e6dd; }
+    .art-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .art-card-content { display: flex; flex: 1; flex-direction: column; padding: 23px 25px 25px; }
+    .art-type { margin: 0 0 12px; color: var(--rust); font-size: 9px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    .art-card h3 { margin: 0 0 11px; font-family: var(--serif); font-size: 25px; font-weight: 400; }
+    .art-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .art-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 21px; }
+    .art-meta span { padding: 6px 8px; background: #eeece4; color: var(--green); font-size: 9px; }
+    .closing { padding: 75px 0; background: var(--green); color: white; text-align: center; }
+    .closing p { margin: 0 0 13px; color: #e5c28a; font-size: 10px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    .closing h2 { margin: 0 0 23px; font-family: var(--serif); font-size: clamp(36px, 5vw, 56px); font-weight: 400; }
+    .closing h2 em { color: #e5c28a; font-weight: 400; }
+    .button-primary { display: inline-flex; gap: 12px; align-items: center; padding: 14px 19px; border: 1px solid #e8c891; color: white; font-size: 11px; font-weight: 700; }
+    .button-primary:hover { background: #e8c891; color: var(--ink); }
+    .site-footer { padding: 24px 0; background: #e9e6dd; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .footer-brand { font-family: var(--serif); font-size: 16px; }
+    .footer-copy, .footer-note { color: var(--muted); font-size: 9px; }
+    @media (max-width: 1100px) {
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 10px; }
+      .nav-cta { padding-inline: 10px; }
+    }
+    @media (max-width: 850px) {
+      .wrap { width: min(var(--page-width), calc(100% - 48px)); }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 9px; }
+      .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .arts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 40px); }
+      .nav-bar { min-height: 71px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .brand-name { font-size: 16px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; }
+      .nav-links { position: absolute; top: 70px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 20px 18px; background: #19372c; }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.13); font-size: 12px; }
+      .nav-links .nav-cta { margin-top: 11px; padding-inline: 12px; border: 1px solid rgba(255,255,255,.38); text-align: center; }
+      .hero { min-height: 540px; padding: 130px 0 55px; }
+      .hero h1 { font-size: clamp(51px, 14vw, 73px); }
+      .arts-section { padding: 65px 0 75px; }
+      .filters, .arts-grid { grid-template-columns: 1fr; }
+      .filters { padding: 17px; }
+      .art-card { min-height: 0; }
+      .art-image { height: 210px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="index.html#accueil" aria-label="Retour au site Maroc, terre de rencontres">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span class="brand-name">Maroc, terre de rencontres<span>Carnet de voyage · 2030</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Ouvrir le menu">
+        <span aria-hidden="true">☰</span> Menu
+      </button>
+      <nav class="nav-links" id="navigation" aria-label="Navigation principale">
+        <a href="index.html#escales">Les escales</a>
+        <a href="arts.html" aria-current="page">Arts</a>
+        <a href="musique.html">Musique</a>
+        <a href="ecritures.html">Écritures</a>
+        <a href="index.html#histoire">Patrimoine</a>
+        <a href="histoire.html">Histoire</a>
+        <a href="musee.html">Musée</a>
+        <a class="nav-cta" href="index.html#carnet">Préparer son voyage&nbsp; ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" aria-labelledby="arts-title">
+      <div class="wrap hero-content">
+        <p class="eyebrow">Des expressions plurielles</p>
+        <h1 id="arts-title">Les arts du Maroc,<br><em>à travers le temps.</em></h1>
+        <p class="hero-intro">Musique, danse, cinéma, peinture et caftan : découvrez des pratiques vivantes, façonnées par les époques et les régions du Royaume.</p>
+      </div>
+    </section>
+
+    <section class="arts-section" aria-labelledby="arts-overview">
+      <div class="wrap">
+        <p class="section-label">Un patrimoine vivant</p>
+        <h2 class="section-heading" id="arts-overview">Des arts qui racontent <em>le Maroc.</em></h2>
+        <p class="intro-copy">Ces repères donnent un aperçu des traditions et des scènes artistiques marocaines. Les périodes indiquent des contextes marquants, sans enfermer des pratiques toujours vivantes dans une seule époque ou une seule région.</p>
+        <nav class="explore-links" aria-label="Accès rapide aux arts">
+          <a href="#musique">Musique</a>
+          <a href="musique.html">Explorer les musiques marocaines ↗</a>
+          <a href="#danse">Danse</a>
+          <a href="#cinema">Cinéma</a>
+          <a href="#peinture">Peinture</a>
+          <a href="#caftan">Caftan</a>
+        </nav>
+
+        <form class="filters" id="filters" aria-label="Filtrer les arts marocains">
+          <div class="filter-field">
+            <label for="filter-art">Pratique artistique</label>
+            <select id="filter-art" name="art">
+              <option value="">Toutes les pratiques</option>
+              <option value="musique">Musique</option>
+              <option value="danse">Danse</option>
+              <option value="cinema">Cinéma</option>
+              <option value="peinture">Peinture</option>
+              <option value="caftan">Caftan</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="filter-period">Période historique</label>
+            <select id="filter-period" name="period">
+              <option value="">Toutes les périodes</option>
+              <option value="heritages-anciens">Héritages anciens</option>
+              <option value="dynasties">Dynasties et échanges médiévaux</option>
+              <option value="moderne">XIXᵉ–XXᵉ siècles</option>
+              <option value="contemporain">Époque contemporaine</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="filter-region">Région</label>
+            <select id="filter-region" name="region">
+              <option value="">Toutes les régions</option>
+              <option value="nationale">À l’échelle nationale</option>
+              <option value="fes">Fès et le Nord</option>
+              <option value="essaouira">Essaouira et l’Atlantique</option>
+              <option value="atlas">Atlas et Souss</option>
+              <option value="casablanca">Casablanca et les villes</option>
+            </select>
+          </div>
+          <button class="reset-button" type="reset">Réinitialiser</button>
+        </form>
+        <p class="results-count" id="results-count" role="status" aria-live="polite"></p>
+
+        <div class="arts-grid" id="arts-grid">
+          <article class="art-card" id="musique" data-art="musique" data-period="dynasties moderne contemporain" data-region="fes nationale">
+            <figure class="art-image"><img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Orchestre réuni autour d’instruments à cordes, illustration de la musique arabo-andalouse" width="900" height="600" loading="lazy" decoding="async"></figure>
+            <div class="art-card-content"><p class="art-type">Musique · répertoire savant</p>
+              <h3>La musique arabo-andalouse</h3>
+              <p>Transmise notamment à Fès, Tétouan et Rabat, elle s’inscrit dans une longue histoire d’échanges entre le Maghreb et al-Andalus. Ses noubas et ses orchestres perpétuent un répertoire classique.</p>
+              <div class="art-meta"><span>Dynasties et échanges médiévaux</span><span>Fès et le Nord</span></div>
+            </div>
+          </article>
+          <article class="art-card" data-art="musique" data-period="heritages-anciens contemporain" data-region="essaouira nationale">
+            <figure class="art-image"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Artiste chantant au micro, illustration d’une performance musicale" width="900" height="600" loading="lazy" decoding="async"></figure>
+            <div class="art-card-content"><p class="art-type">Musique · mémoire et partage</p>
+              <h3>Le répertoire gnaoua</h3>
+              <p>Portée par les maâlems et leurs guembris, la musique gnaoua associe chants, rythmes et pratiques de rassemblement. Essaouira en est une scène reconnue, sans en être l’unique foyer.</p>
+              <div class="art-meta"><span>Héritages anciens et présent</span><span>Essaouira et l’Atlantique</span></div>
+            </div>
+          </article>
+          <article class="art-card" id="danse" data-art="danse" data-period="heritages-anciens contemporain" data-region="atlas nationale">
+            <figure class="art-image"><img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Danseurs en mouvement, illustration de danses collectives" width="900" height="600" loading="lazy" decoding="async"></figure>
+            <div class="art-card-content"><p class="art-type">Danse · traditions amazighes</p>
+              <h3>Ahidous et ahwach</h3>
+              <p>Dans le Moyen Atlas comme dans le Souss, ces danses collectives associent mouvement, poésie chantée et percussion. Leurs formes varient d’une communauté et d’une occasion à l’autre.</p>
+              <div class="art-meta"><span>Traditions vivantes</span><span>Atlas et Souss</span></div>
+            </div>
+          </article>
+          <article class="art-card" data-art="danse" data-period="moderne contemporain" data-region="nationale">
+            <figure class="art-image"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Danseuse sur une scène éclairée, illustration de la danse contemporaine" width="900" height="600" loading="lazy" decoding="async"></figure>
+            <div class="art-card-content"><p class="art-type">Danse · scène contemporaine</p>
+              <h3>Corps en mouvement</h3>
+              <p>Au XXᵉ siècle et aujourd’hui, chorégraphes et compagnies explorent les danses de scène, le mouvement contemporain et les formes hybrides, en dialogue avec les gestes et musiques du pays.</p>
+              <div class="art-meta"><span>XIXᵉ–XXᵉ siècles et présent</span><span>À l’échelle nationale</span></div>
+            </div>
+          </article>
+          <article class="art-card" id="cinema" data-art="cinema" data-period="moderne contemporain" data-region="casablanca nationale">
+            <figure class="art-image"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Salle de cinéma avec des rangées de fauteuils face à l’écran" width="900" height="600" loading="lazy" decoding="async"></figure>
+            <div class="art-card-content"><p class="art-type">Cinéma · images du pays</p>
+              <h3>Un cinéma marocain pluriel</h3>
+              <p>Depuis les premières décennies après l’indépendance, le cinéma marocain développe documentaires et fictions. Les cinéastes racontent les villes, les campagnes et les transformations de la société.</p>
+              <div class="art-meta"><span>XXᵉ siècle à aujourd’hui</span><span>Casablanca et les villes</span></div>
+            </div>
+          </article>
+          <article class="art-card" id="peinture" data-art="peinture" data-period="moderne contemporain" data-region="casablanca fes nationale">
+            <figure class="art-image"><img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Peinture exposée dans une galerie, illustration des arts visuels" width="900" height="600" loading="lazy" decoding="async"></figure>
+            <div class="art-card-content"><p class="art-type">Peinture · arts visuels</p>
+              <h3>Peindre le Maroc moderne</h3>
+              <p>Les artistes marocains du XXᵉ siècle puisent dans les paysages, les signes, la calligraphie et les expériences urbaines. Leurs recherches font dialoguer héritages locaux et langages plastiques contemporains.</p>
+              <div class="art-meta"><span>XIXᵉ–XXᵉ siècles et présent</span><span>Casablanca, Fès et ailleurs</span></div>
+            </div>
+          </article>
+          <article class="art-card" id="caftan" data-art="caftan" data-period="dynasties moderne contemporain" data-region="fes nationale">
+            <figure class="art-image"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Silhouette portant une tenue de cérémonie, illustration de la création vestimentaire" width="900" height="600" loading="lazy" decoding="async"></figure>
+            <div class="art-card-content"><p class="art-type">Vêtement · savoir-faire textile</p>
+              <h3>Le caftan marocain</h3>
+              <p>Pièce de cérémonie aux formes et ornements variés, le caftan témoigne du travail des artisans du textile. Broderie, sfifa et coupe évoluent selon les villes, les époques et les usages.</p>
+              <div class="art-meta"><span>Tradition et création actuelle</span><span>Fès et le Nord</span></div>
+            </div>
+          </article>
+          <article class="art-card" data-art="peinture" data-period="dynasties moderne contemporain" data-region="fes nationale">
+            <figure class="art-image"><img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Composition décorative aux motifs et couleurs vives, illustration des arts du décor" width="900" height="600" loading="lazy" decoding="async"></figure>
+            <div class="art-card-content"><p class="art-type">Arts décoratifs · motifs et matière</p>
+              <h3>Le zellige et les arts du décor</h3>
+              <p>La céramique, les motifs géométriques et la calligraphie ornent monuments et intérieurs. Ces arts du décor se transmettent par des gestes d’atelier, tout en inspirant de nouvelles créations.</p>
+              <div class="art-meta"><span>Des dynasties à aujourd’hui</span><span>Fès et le Nord</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <p>Le voyage continue</p>
+        <h2>À chaque région, <em>ses voix et ses gestes.</em></h2>
+        <a class="button-primary" href="index.html#escales">Explorer les escales <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span class="footer-brand">Maroc, terre de rencontres.</span>
+      <span class="footer-copy">Un carnet pour voyager autrement · 2030</span>
+      <span class="footer-note">Un projet éditorial indépendant, conçu pour les voyageurs.</span>
+    </div>
+  </footer>
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".nav-links");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Ouvrir le menu" : "Fermer le menu");
+      navigation.classList.toggle("is-open", !isOpen);
+    });
+
+    const filters = document.querySelector("#filters");
+    const cards = Array.from(document.querySelectorAll(".art-card"));
+    const resultsCount = document.querySelector("#results-count");
+
+    function updateArts() {
+      const art = filters.elements.art.value;
+      const period = filters.elements.period.value;
+      const region = filters.elements.region.value;
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const matches = (!art || card.dataset.art === art)
+          && (!period || card.dataset.period.split(" ").includes(period))
+          && (!region || card.dataset.region.split(" ").includes(region));
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+
+      resultsCount.textContent = visibleCount === 1
+        ? "1 pratique présentée"
+        : visibleCount + " pratiques présentées";
+    }
+
+    filters.addEventListener("change", updateArts);
+    filters.addEventListener("reset", () => requestAnimationFrame(updateArts));
+    updateArts();
+  </script>
+</body>
+</html>

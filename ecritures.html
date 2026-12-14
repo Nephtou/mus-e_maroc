@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f0">
+  <meta name="description" content="Explorez l’alphabet arabe et l’alphabet amazigh tifinagh, leurs sons, leurs styles d’écriture et des exemples traduits.">
+  <title>Écritures arabe et amazighe — Maroc, terre de rencontres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f8f6f0;
+      --ink: #1d2922;
+      --muted: #72766d;
+      --green: #164b38;
+      --rust: #b94d35;
+      --gold: #d3aa67;
+      --line: rgba(29, 41, 34, .13);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+      --page-width: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .wrap { width: min(var(--page-width), calc(100% - 72px)); margin-inline: auto; }
+    .skip-link { position: fixed; top: 10px; left: 10px; z-index: 10; padding: 12px 16px; transform: translateY(-150%); background: white; color: var(--green); }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header { position: absolute; z-index: 2; inset: 0 0 auto; color: #fff; }
+    .nav-bar { min-height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.25); }
+    .brand { display: inline-flex; gap: 12px; align-items: center; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.72); border-radius: 50%; color: var(--gold); font-family: var(--serif); font-size: 19px; }
+    .brand-name { font-family: var(--serif); font-size: 18px; letter-spacing: .01em; }
+    .brand-name span { display: block; margin-top: 2px; font-family: var(--sans); font-size: 9px; letter-spacing: .22em; text-transform: uppercase; opacity: .76; }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-links a { color: rgba(255,255,255,.91); font-size: 10px; font-weight: 500; }
+    .nav-links a:hover { color: #e8c78f; }
+    .nav-cta { padding: 10px 12px; border: 1px solid rgba(255,255,255,.67); border-radius: 2px; font-size: 9px !important; }
+    .menu-toggle { display: none; padding: 10px 0 10px 10px; border: 0; background: transparent; color: white; cursor: pointer; }
+    .hero { position: relative; min-height: 570px; display: flex; align-items: end; overflow: hidden; padding: 155px 0 75px; background: #394334; color: white; }
+    .hero::before, .hero::after { position: absolute; inset: 0; content: ""; }
+    .hero::before { background: url("https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=2200&q=85") center 48% / cover no-repeat; }
+    .hero::after { background: linear-gradient(90deg, rgba(14,29,25,.82), rgba(19,31,25,.46) 60%, rgba(19,31,25,.16)), linear-gradient(0deg, rgba(18,30,24,.6), transparent 60%); }
+    .hero-content { position: relative; z-index: 1; }
+    .eyebrow, .section-label { margin: 0 0 17px; font-size: 10px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    .eyebrow { display: flex; align-items: center; gap: 11px; }
+    .eyebrow::before { width: 27px; height: 1px; background: var(--gold); content: ""; }
+    .hero h1 { max-width: 850px; margin: 23px 0 17px; font-family: var(--serif); font-size: clamp(52px, 8vw, 88px); font-weight: 400; letter-spacing: -.055em; line-height: 1; }
+    .hero h1 em { color: #e5c28a; font-weight: 400; }
+    .hero-intro { max-width: 600px; margin: 0; color: rgba(255,255,255,.88); font-size: 14px; line-height: 1.8; }
+    .section { padding: 82px 0 94px; }
+    .section-label { color: var(--rust); }
+    .section-heading { max-width: 760px; margin: 0 0 18px; font-family: var(--serif); font-size: clamp(38px, 5vw, 58px); font-weight: 400; letter-spacing: -.04em; line-height: 1.12; }
+    .section-heading em { color: var(--green); font-weight: 400; }
+    .intro-copy { max-width: 760px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .jump-links { display: flex; flex-wrap: wrap; gap: 9px; margin: 27px 0 40px; }
+    .jump-links a { padding: 9px 13px; border: 1px solid var(--line); border-radius: 99px; color: var(--green); font-size: 11px; font-weight: 600; }
+    .jump-links a:hover { border-color: var(--green); background: var(--green); color: white; }
+    .writing-card { margin-top: 34px; padding: 34px; border: 1px solid var(--line); background: rgba(255,255,255,.4); scroll-margin-top: 105px; }
+    .writing-card:first-of-type { margin-top: 0; }
+    .writing-card-header { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 22px; }
+    .writing-card .section-label { margin-bottom: 9px; }
+    .writing-card h3 { margin: 0; font-family: var(--serif); font-size: clamp(29px, 4vw, 39px); font-weight: 400; }
+    .direction-note { max-width: 300px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--paper); }
+    .alphabet-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .alphabet-table th, .alphabet-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    .alphabet-table th { background: #eeece4; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+    .alphabet-table td { color: var(--muted); font-size: 11px; }
+    .alphabet-table tr:last-child td { border-bottom: 0; }
+    .alphabet-table .glyph { width: 74px; color: var(--ink); font-family: "Noto Naskh Arabic", "Amiri", "Times New Roman", serif; font-size: 28px; line-height: 1; }
+    .alphabet-table[dir="rtl"] { text-align: right; }
+    .alphabet-table[dir="rtl"] th, .alphabet-table[dir="rtl"] td { text-align: right; }
+    .tifinagh-table .glyph { font-family: "Noto Sans Tifinagh", "Segoe UI Symbol", sans-serif; font-size: 25px; }
+    .note-box { margin-top: 19px; padding: 15px 18px; border-left: 3px solid var(--gold); background: #eeece4; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .note-box strong { color: var(--ink); }
+    .sample-word { display: grid; grid-template-columns: 1fr auto 1fr; gap: 19px; align-items: center; margin-top: 22px; padding: 22px; background: #eeece4; }
+    .sample-word p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .sample-word .script-word { color: var(--green); font-size: 30px; }
+    .sample-word .sample-translation { color: var(--ink); font-weight: 600; }
+    .sample-word .sample-arrow { color: var(--rust); font-size: 21px; }
+    .styles-section { padding: 83px 0 92px; background: #eeece4; }
+    .styles-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+    .style-card { padding: 24px; border: 1px solid var(--line); background: var(--paper); }
+    .style-card .style-script { display: block; margin-bottom: 15px; color: var(--green); font-family: "Noto Naskh Arabic", "Amiri", "Times New Roman", serif; font-size: 35px; }
+    .style-card h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+    .style-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .canvas-section { padding: 84px 0 92px; }
+    .canvas-intro { max-width: 760px; }
+    .canvas-stage { position: relative; min-height: 300px; display: grid; place-items: center; overflow: hidden; margin-top: 28px; border: 1px solid rgba(255,255,255,.12); background: #183d30; color: white; }
+    .canvas-stage::after { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(211,170,103,.08), transparent 50%, rgba(185,77,53,.13)); content: ""; pointer-events: none; }
+    #writing-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .canvas-fallback { position: relative; z-index: 1; padding: 28px; text-align: center; }
+    .canvas-stage.is-ready .canvas-fallback { pointer-events: none; }
+    .canvas-glyph { display: block; color: #f0d7a8; font-family: "Noto Naskh Arabic", "Amiri", "Times New Roman", "Segoe UI Symbol", serif; font-size: clamp(56px, 10vw, 92px); line-height: 1.3; }
+    .canvas-caption { display: block; margin-top: 5px; color: rgba(255,255,255,.75); font-size: 11px; letter-spacing: .08em; }
+    .canvas-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 17px; }
+    .canvas-tools button { min-height: 42px; padding: 0 15px; border: 1px solid var(--green); background: var(--green); color: white; cursor: pointer; font-size: 11px; font-weight: 600; }
+    .canvas-tools button:hover { background: transparent; color: var(--green); }
+    .canvas-tools button[aria-pressed="true"] { border-color: var(--rust); background: var(--rust); color: white; }
+    .canvas-tools .motion-button { margin-left: auto; border-color: var(--line); background: transparent; color: var(--ink); }
+    .canvas-tools .motion-button:hover { border-color: var(--green); color: var(--green); }
+    .canvas-status { min-height: 20px; margin: 12px 0 0; color: var(--muted); font-size: 10px; }
+    .practice-card { margin-top: 40px; padding: 28px; border: 1px solid var(--line); background: #eeece4; }
+    .practice-card h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 30px; font-weight: 400; }
+    .practice-intro, .practice-instructions { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .practice-prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 18px 0 12px; color: var(--green); font-size: 11px; font-weight: 600; }
+    .practice-prompt strong { color: var(--ink); font-family: "Noto Naskh Arabic", "Amiri", "Times New Roman", "Segoe UI Symbol", serif; font-size: 25px; font-weight: 400; }
+    .practice-surface { display: block; width: 100%; height: 240px; border: 1px solid rgba(29,41,34,.22); background-color: #fffdf8; background-image: radial-gradient(rgba(29,41,34,.12) .8px, transparent .8px); background-size: 18px 18px; cursor: crosshair; touch-action: none; }
+    .practice-surface:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .practice-tools { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 13px; }
+    .practice-tools button { min-height: 42px; padding: 0 15px; border: 1px solid var(--green); background: var(--green); color: white; cursor: pointer; font-size: 11px; font-weight: 600; }
+    .practice-tools button:hover { background: transparent; color: var(--green); }
+    .practice-tools button:disabled { border-color: var(--line); background: transparent; color: var(--muted); cursor: not-allowed; }
+    .practice-input-label { display: block; margin: 18px 0 7px; color: var(--ink); font-size: 11px; font-weight: 600; }
+    .practice-input { width: 100%; min-height: 47px; padding: 10px 12px; border: 1px solid rgba(29,41,34,.22); background: #fffdf8; color: var(--ink); font: inherit; font-size: 20px; }
+    .practice-input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .practice-status { min-height: 18px; margin: 10px 0 0; color: var(--green); font-size: 10px; }
+    .closing { padding: 75px 0; background: var(--green); color: white; text-align: center; }
+    .closing p { margin: 0 0 13px; color: #e5c28a; font-size: 10px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    .closing h2 { margin: 0 0 23px; font-family: var(--serif); font-size: clamp(36px, 5vw, 56px); font-weight: 400; }
+    .closing h2 em { color: #e5c28a; font-weight: 400; }
+    .button-primary { display: inline-flex; gap: 12px; align-items: center; padding: 14px 19px; border: 1px solid #e8c891; color: white; font-size: 11px; font-weight: 700; }
+    .button-primary:hover { background: #e8c891; color: var(--ink); }
+    .site-footer { padding: 24px 0; background: #e9e6dd; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .footer-brand { font-family: var(--serif); font-size: 16px; }
+    .footer-copy, .footer-note { color: var(--muted); font-size: 9px; }
+    @media (max-width: 1100px) {
+      .wrap { width: min(var(--page-width), calc(100% - 48px)); }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 9px; }
+      .nav-cta { padding-inline: 8px; }
+      .styles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 780px) {
+      .wrap { width: calc(100% - 40px); }
+      .nav-bar { min-height: 71px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .brand-name { font-size: 16px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; }
+      .nav-links { position: absolute; top: 70px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 20px 18px; background: #19372c; }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.13); font-size: 12px; }
+      .nav-links .nav-cta { margin-top: 11px; padding-inline: 12px; border: 1px solid rgba(255,255,255,.38); text-align: center; }
+      .hero { min-height: 520px; padding: 130px 0 55px; }
+      .hero h1 { font-size: clamp(49px, 13vw, 72px); }
+      .section, .styles-section, .canvas-section { padding: 65px 0 72px; }
+      .writing-card { padding: 22px 18px; }
+      .writing-card-header { align-items: flex-start; flex-direction: column; gap: 9px; }
+      .direction-note { max-width: 100%; }
+      .styles-grid { grid-template-columns: 1fr; }
+      .sample-word { grid-template-columns: 1fr; gap: 8px; text-align: center; }
+      .sample-word .sample-arrow { transform: rotate(90deg); }
+      .canvas-stage { min-height: 240px; }
+      .canvas-tools .motion-button { margin-left: 0; }
+      .practice-card { margin-top: 28px; padding: 20px 16px; }
+      .practice-surface { height: 210px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="index.html#accueil" aria-label="Retour au site Maroc, terre de rencontres">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span class="brand-name">Maroc, terre de rencontres<span>Carnet de voyage · 2030</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Ouvrir le menu">
+        <span aria-hidden="true">☰</span> Menu
+      </button>
+      <nav class="nav-links" id="navigation" aria-label="Navigation principale">
+        <a href="index.html#escales">Les escales</a>
+        <a href="arts.html">Arts</a>
+        <a href="musique.html">Musique</a>
+        <a href="ecritures.html" aria-current="page">Écritures</a>
+        <a href="index.html#histoire">Patrimoine</a>
+        <a href="histoire.html">Histoire</a>
+        <a href="musee.html">Musée</a>
+        <a class="nav-cta" href="index.html#carnet">Préparer son voyage&nbsp; ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" aria-labelledby="writing-title">
+      <div class="wrap hero-content">
+        <p class="eyebrow">Des signes, des sons, des histoires</p>
+        <h1 id="writing-title">Deux écritures,<br><em>des voix plurielles.</em></h1>
+        <p class="hero-intro">Explorez l’alphabet arabe et le tifinagh amazigh : leurs lettres, leurs sons, leurs styles et quelques mots pour commencer à les lire.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="alphabets-title">
+      <div class="wrap">
+        <p class="section-label">Premiers repères</p>
+        <h2 class="section-heading" id="alphabets-title">Lire les lettres, <em>entendre les langues.</em></h2>
+        <p class="intro-copy">Une lettre n’a pas une « traduction » : elle représente un son. Les tableaux ci-dessous donnent des équivalences de lecture approximatives en alphabet latin. La prononciation exacte peut varier selon la langue, le dialecte et la méthode de translittération.</p>
+        <nav class="jump-links" aria-label="Accès rapide aux contenus">
+          <a href="#arabe">Alphabet arabe</a>
+          <a href="#tifinagh">Tifinagh amazigh</a>
+          <a href="#styles">Styles d’écriture</a>
+          <a href="#atelier">Atelier animé</a>
+          <a href="#essayer">Essayer d’écrire</a>
+        </nav>
+
+        <article class="writing-card" id="arabe" aria-labelledby="arabic-title">
+          <div class="writing-card-header">
+            <div><p class="section-label">De droite à gauche</p><h3 id="arabic-title">L’alphabet arabe</h3></div>
+            <p class="direction-note">28 lettres de base. La forme de la lettre peut changer selon sa position dans le mot ; les voyelles brèves sont généralement indiquées par des signes facultatifs.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="alphabet-table" dir="rtl">
+              <thead><tr><th scope="col">Lettre</th><th scope="col">Nom</th><th scope="col">Translittération indicative</th><th scope="col">Repère de prononciation</th></tr></thead>
+              <tbody>
+                <tr><td class="glyph" lang="ar">ا</td><td lang="ar">ألف</td><td>ā / ʾ</td><td>Voyelle longue « a » ou support vocalique</td></tr>
+                <tr><td class="glyph" lang="ar">ب</td><td lang="ar">باء</td><td>b</td><td>« b » comme dans bateau</td></tr>
+                <tr><td class="glyph" lang="ar">ت</td><td lang="ar">تاء</td><td>t</td><td>« t »</td></tr>
+                <tr><td class="glyph" lang="ar">ث</td><td lang="ar">ثاء</td><td>th</td><td>« th » anglais dans think, en arabe standard</td></tr>
+                <tr><td class="glyph" lang="ar">ج</td><td lang="ar">جيم</td><td>j / dj</td><td>Proche de « dj » ; varie selon les régions</td></tr>
+                <tr><td class="glyph" lang="ar">ح</td><td lang="ar">حاء</td><td>ḥ</td><td>« h » profond, prononcé dans la gorge</td></tr>
+                <tr><td class="glyph" lang="ar">خ</td><td lang="ar">خاء</td><td>kh</td><td>« r » frotté, comme la jota espagnole</td></tr>
+                <tr><td class="glyph" lang="ar">د</td><td lang="ar">دال</td><td>d</td><td>« d »</td></tr>
+                <tr><td class="glyph" lang="ar">ذ</td><td lang="ar">ذال</td><td>dh</td><td>« th » anglais dans this, en arabe standard</td></tr>
+                <tr><td class="glyph" lang="ar">ر</td><td lang="ar">راء</td><td>r</td><td>« r » roulé</td></tr>
+                <tr><td class="glyph" lang="ar">ز</td><td lang="ar">زاي</td><td>z</td><td>« z »</td></tr>
+                <tr><td class="glyph" lang="ar">س</td><td lang="ar">سين</td><td>s</td><td>« s »</td></tr>
+                <tr><td class="glyph" lang="ar">ش</td><td lang="ar">شين</td><td>sh</td><td>« ch » dans chat</td></tr>
+                <tr><td class="glyph" lang="ar">ص</td><td lang="ar">صاد</td><td>ṣ</td><td>« s » emphatique</td></tr>
+                <tr><td class="glyph" lang="ar">ض</td><td lang="ar">ضاد</td><td>ḍ</td><td>« d » emphatique</td></tr>
+                <tr><td class="glyph" lang="ar">ط</td><td lang="ar">طاء</td><td>ṭ</td><td>« t » emphatique</td></tr>
+                <tr><td class="glyph" lang="ar">ظ</td><td lang="ar">ظاء</td><td>ẓ / dh</td><td>Son emphatique ; réalisation variable</td></tr>
+                <tr><td class="glyph" lang="ar">ع</td><td lang="ar">عين</td><td>ʿ</td><td>Consonne pharyngale, sans équivalent exact en français</td></tr>
+                <tr><td class="glyph" lang="ar">غ</td><td lang="ar">غين</td><td>gh</td><td>« r » sonore prononcé dans la gorge</td></tr>
+                <tr><td class="glyph" lang="ar">ف</td><td lang="ar">فاء</td><td>f</td><td>« f »</td></tr>
+                <tr><td class="glyph" lang="ar">ق</td><td lang="ar">قاف</td><td>q</td><td>« k » profond ; réalisation variable en darija</td></tr>
+                <tr><td class="glyph" lang="ar">ك</td><td lang="ar">كاف</td><td>k</td><td>« k »</td></tr>
+                <tr><td class="glyph" lang="ar">ل</td><td lang="ar">لام</td><td>l</td><td>« l »</td></tr>
+                <tr><td class="glyph" lang="ar">م</td><td lang="ar">ميم</td><td>m</td><td>« m »</td></tr>
+                <tr><td class="glyph" lang="ar">ن</td><td lang="ar">نون</td><td>n</td><td>« n »</td></tr>
+                <tr><td class="glyph" lang="ar">ه</td><td lang="ar">هاء</td><td>h</td><td>« h » expiré</td></tr>
+                <tr><td class="glyph" lang="ar">و</td><td lang="ar">واو</td><td>w / ū</td><td>« w » ou voyelle longue « ou »</td></tr>
+                <tr><td class="glyph" lang="ar">ي</td><td lang="ar">ياء</td><td>y / ī</td><td>« y » ou voyelle longue « i »</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box"><strong>À savoir.</strong> L’arabe marocain (darija) utilise l’alphabet arabe, mais certaines lettres et voyelles se prononcent différemment de l’arabe standard. Ce tableau présente les lettres de base et une prononciation indicative, pas une transcription complète de la darija.</div>
+          <div class="sample-word">
+            <p>Exemple · écriture</p>
+            <span class="script-word" lang="ar" dir="rtl">سلام</span>
+            <p><span class="sample-translation">salām · paix / salut</span><br>Une même suite de lettres se lit de droite à gauche.</p>
+          </div>
+        </article>
+
+        <article class="writing-card" id="tifinagh" aria-labelledby="tifinagh-title">
+          <div class="writing-card-header">
+            <div><p class="section-label">Alphabet amazigh</p><h3 id="tifinagh-title">Le tifinagh</h3></div>
+            <p class="direction-note">L’alphabet tifinagh standardisé pour l’amazighe au Maroc s’écrit de gauche à droite. Les transcriptions varient légèrement selon les usages et les sons régionaux.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="alphabet-table tifinagh-table">
+              <thead><tr><th scope="col">Lettre</th><th scope="col">Valeur</th><th scope="col">Repère de prononciation</th></tr></thead>
+              <tbody>
+                <tr><td class="glyph" lang="zgh">ⴰ</td><td>a</td><td>« a »</td></tr>
+                <tr><td class="glyph" lang="zgh">ⴱ</td><td>b</td><td>« b »</td></tr>
+                <tr><td class="glyph" lang="zgh">ⴳ</td><td>g</td><td>« g » dur</td></tr>
+                <tr><td class="glyph" lang="zgh">ⴳⵯ</td><td>gw</td><td>« g » suivi d’une articulation arrondie ; graphie combinée</td></tr>
+                <tr><td class="glyph" lang="zgh">ⴷ</td><td>d</td><td>« d »</td></tr>
+                <tr><td class="glyph" lang="zgh">ⴹ</td><td>ḍ</td><td>« d » emphatique</td></tr>
+                <tr><td class="glyph" lang="zgh">ⴻ</td><td>e</td><td>Voyelle centrale, proche d’un « e » bref</td></tr>
+                <tr><td class="glyph" lang="zgh">ⴼ</td><td>f</td><td>« f »</td></tr>
+                <tr><td class="glyph" lang="zgh">ⴽ</td><td>k</td><td>« k »</td></tr>
+                <tr><td class="glyph" lang="zgh">ⴽⵯ</td><td>kw</td><td>« k » suivi d’une articulation arrondie ; graphie combinée</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵀ</td><td>h</td><td>« h » expiré</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵃ</td><td>ḥ</td><td>« h » profond</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵄ</td><td>ɛ</td><td>Consonne pharyngale, souvent notée ʿ</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵅ</td><td>x / kh</td><td>« kh » sourd, proche de la jota espagnole</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵇ</td><td>q</td><td>« k » profond</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵉ</td><td>i</td><td>« i »</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵊ</td><td>j</td><td>« j »</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵍ</td><td>l</td><td>« l »</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵎ</td><td>m</td><td>« m »</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵏ</td><td>n</td><td>« n »</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵓ</td><td>u</td><td>« ou »</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵔ</td><td>r</td><td>« r » roulé</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵕ</td><td>ṛ</td><td>« r » emphatique</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵖ</td><td>gh / ɣ</td><td>« r » sonore prononcé dans la gorge</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵙ</td><td>s</td><td>« s »</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵚ</td><td>ṣ</td><td>« s » emphatique</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵛ</td><td>c / sh</td><td>« ch » dans chat</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵜ</td><td>t</td><td>« t »</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵟ</td><td>ṭ</td><td>« t » emphatique</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵡ</td><td>w</td><td>« w »</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵢ</td><td>y</td><td>« y » dans yeux</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵣ</td><td>z</td><td>« z »</td></tr>
+                <tr><td class="glyph" lang="zgh">ⵥ</td><td>ẓ</td><td>« z » emphatique</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box"><strong>À savoir.</strong> Le tifinagh est une écriture alphabétique. L’amazighe comprend plusieurs variétés (dont le tarifit, le tamazight et le tachelhit) : quelques sons et leurs transcriptions peuvent donc différer. Les signes présentés ici correspondent aux lettres de base du tifinagh moderne employé au Maroc.</div>
+          <div class="sample-word">
+            <p>Exemple · écriture</p>
+            <span class="script-word" lang="zgh">ⴰⵣⵓⵍ</span>
+            <p><span class="sample-translation">azul · bonjour</span><br>Un salut courant en amazighe.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="styles-section" id="styles" aria-labelledby="styles-title">
+      <div class="wrap">
+        <p class="section-label">Des gestes et des formes</p>
+        <h2 class="section-heading" id="styles-title">Les styles <em>d’écriture.</em></h2>
+        <p class="intro-copy">Dans l’écriture arabe, le tracé change selon l’usage, l’époque et la région. Le tifinagh a ses propres formes géométriques et ses usages modernes ; les styles calligraphiques ci-dessous concernent principalement la calligraphie arabe.</p>
+        <div class="styles-grid">
+          <article class="style-card"><span class="style-script" lang="ar" dir="rtl">خط النسخ</span><h3>Naskh</h3><p>Formes lisibles et équilibrées, souvent utilisées pour les livres, les textes imprimés et la copie manuscrite.</p></article>
+          <article class="style-card"><span class="style-script" lang="ar" dir="rtl">الخط المغربي</span><h3>Maghribi</h3><p>Famille de styles historiquement développée au Maghreb et en al-Andalus, reconnaissable à ses courbes et à ses lettres amples.</p></article>
+          <article class="style-card"><span class="style-script" lang="ar" dir="rtl">الخط الكوفي</span><h3>Koufi</h3><p>Écriture ancienne aux formes souvent angulaires et géométriques, employée notamment dans l’architecture et les arts décoratifs.</p></article>
+          <article class="style-card"><span class="style-script" lang="ar" dir="rtl">خط الثلث</span><h3>Thuluth</h3><p>Calligraphie monumentale aux lignes élancées, fréquemment choisie pour les titres, les façades et les inscriptions décoratives.</p></article>
+          <article class="style-card"><span class="style-script" lang="ar" dir="rtl">خط الرقعة</span><h3>Ruqʿah</h3><p>Écriture cursive compacte et rapide, largement utilisée pour l’écriture manuscrite quotidienne dans plusieurs régions arabophones.</p></article>
+          <article class="style-card"><span class="style-script" lang="zgh">ⵣ ⵎ ⴰ ⵣ ⵉ ⵖ</span><h3>Tifinagh moderne</h3><p>Caractères distinctifs, souvent géométriques et non liés entre eux. La graphie standardisée est enseignée et utilisée pour écrire l’amazighe au Maroc.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="canvas-section" id="atelier" aria-labelledby="canvas-title">
+      <div class="wrap">
+        <div class="canvas-intro">
+          <p class="section-label">Un petit atelier interactif</p>
+          <h2 class="section-heading" id="canvas-title">Les lettres prennent <em>vie.</em></h2>
+          <p class="intro-copy">Choisissez une écriture pour voir ses signes apparaître sur la toile. L’animation est décorative : les exemples et leur transcription restent lisibles en HTML, même si le canvas ne se charge pas.</p>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="writing-canvas" aria-hidden="true"></canvas>
+          <div class="canvas-fallback">
+            <span class="canvas-glyph" id="sample-glyph" lang="ar" dir="rtl">المغرب</span>
+            <span class="canvas-caption" id="sample-caption">al-Maghrib · le Maroc</span>
+          </div>
+        </div>
+        <div class="canvas-tools" role="group" aria-label="Choisir l’écriture à afficher">
+          <button type="button" data-script="arabic" aria-pressed="true">Écriture arabe</button>
+          <button type="button" data-script="tifinagh" aria-pressed="false">Tifinagh amazigh</button>
+          <button class="motion-button" id="motion-toggle" type="button" aria-pressed="false">Mettre l’animation en pause</button>
+        </div>
+        <p class="canvas-status" id="canvas-status" role="status" aria-live="polite">Exemple en écriture arabe : al-Maghrib, « le Maroc ».</p>
+
+        <section class="practice-card" id="essayer" aria-labelledby="practice-title">
+          <p class="section-label">À vous de tracer</p>
+          <h3 id="practice-title">Essayer d’écrire</h3>
+          <p class="practice-intro">Choisissez une écriture ci-dessus, puis tracez une lettre ou un mot avec le doigt sur écran tactile, ou avec la souris. Vous pouvez aussi écrire au clavier dans le champ texte.</p>
+          <p class="practice-prompt" id="practice-prompt" aria-live="polite">À essayer en arabe : <strong lang="ar" dir="rtl">سلام</strong><span>salām · paix / salut</span></p>
+          <p class="practice-instructions" id="practice-instructions">Zone de dessin. Posez le doigt ou le pointeur, puis faites glisser pour tracer. Les traits restent sur cet appareil et ne sont pas envoyés.</p>
+          <canvas class="practice-surface" id="practice-canvas" tabindex="0" role="img" aria-label="Zone de dessin pour s’exercer à tracer des lettres arabes" aria-describedby="practice-instructions">
+            Votre navigateur ne prend pas en charge le dessin sur canvas. Utilisez le champ texte ci-dessous pour saisir des caractères.
+          </canvas>
+          <div class="practice-tools" role="group" aria-label="Outils de dessin">
+            <button type="button" id="undo-stroke" disabled>Annuler le dernier trait</button>
+            <button type="button" id="clear-drawing">Effacer le dessin</button>
+          </div>
+          <label class="practice-input-label" id="practice-input-label" for="practice-input">Ou saisissez du texte en arabe (la conversion n’est pas automatique)</label>
+          <input class="practice-input" id="practice-input" type="text" lang="ar" dir="rtl" autocomplete="off" placeholder="Écrivez ici…">
+          <p class="practice-status" id="practice-status" role="status" aria-live="polite">Le dessin reste dans votre navigateur.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <p>Les langues se rencontrent</p>
+        <h2>Chaque lettre ouvre <em>un autre chemin.</em></h2>
+        <a class="button-primary" href="arts.html">Explorer les arts du Maroc <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span class="footer-brand">Maroc, terre de rencontres.</span>
+      <span class="footer-copy">Un carnet pour voyager autrement · 2030</span>
+      <span class="footer-note">Un projet éditorial indépendant, conçu pour les voyageurs.</span>
+    </div>
+  </footer>
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".nav-links");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Ouvrir le menu" : "Fermer le menu");
+      navigation.classList.toggle("is-open", !isOpen);
+    });
+
+    const canvas = document.querySelector("#writing-canvas");
+    const context = canvas.getContext("2d");
+    const canvasStage = document.querySelector(".canvas-stage");
+    const sampleGlyph = document.querySelector("#sample-glyph");
+    const sampleCaption = document.querySelector("#sample-caption");
+    const canvasStatus = document.querySelector("#canvas-status");
+    const motionToggle = document.querySelector("#motion-toggle");
+    const scriptButtons = Array.from(document.querySelectorAll("[data-script]"));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const samples = {
+      arabic: { glyph: "المغرب", caption: "al-Maghrib · le Maroc", status: "Exemple en écriture arabe : al-Maghrib, « le Maroc ».", direction: "rtl" },
+      tifinagh: { glyph: "ⵍⵎⵖⵔⵉⴱ", caption: "Lmeɣrib · le Maroc", status: "Exemple en tifinagh : Lmeɣrib, « le Maroc ».", direction: "ltr" }
+    };
+    const practiceCanvas = document.querySelector("#practice-canvas");
+    const practiceContext = practiceCanvas.getContext("2d");
+    const practicePrompt = document.querySelector("#practice-prompt");
+    const practiceInstructions = document.querySelector("#practice-instructions");
+    const practiceInput = document.querySelector("#practice-input");
+    const practiceInputLabel = document.querySelector("#practice-input-label");
+    const practiceStatus = document.querySelector("#practice-status");
+    const undoButton = document.querySelector("#undo-stroke");
+    const strokes = [];
+    let activeScript = "arabic";
+    let animationPaused = reducedMotion.matches;
+    let frameId = 0;
+    let resizeObserver;
+
+    function resizeCanvas() {
+      if (!context) return;
+      const bounds = canvasStage.getBoundingClientRect();
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(bounds.width * pixelRatio);
+      canvas.height = Math.round(bounds.height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    }
+
+    function drawFrame(time) {
+      if (!context) return;
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      context.clearRect(0, 0, width, height);
+
+      context.save();
+      context.strokeStyle = "rgba(232, 200, 145, .2)";
+      context.lineWidth = 1;
+      const movement = animationPaused ? 0 : (time || 0) * 0.00015;
+      for (let index = 0; index < 7; index += 1) {
+        const x = width * (0.12 + index * 0.13);
+        const wave = Math.sin(movement + index * 0.9) * 13;
+        context.beginPath();
+        context.arc(x, height * 0.53 + wave, 35 + (index % 3) * 13, 0, Math.PI * 2);
+        context.stroke();
+      }
+
+      context.globalAlpha = 0.12;
+      context.fillStyle = "#e5c28a";
+      context.font = "28px 'Noto Sans Tifinagh', 'Segoe UI Symbol', sans-serif";
+      context.textAlign = "center";
+      context.direction = "ltr";
+      const ornaments = activeScript === "arabic" ? "✳ ◇ ✳ ◇ ✳" : "ⵣ ⴰ ⵣ ⴰ ⵣ";
+      context.fillText(ornaments, width / 2, height * 0.26);
+      context.restore();
+
+      if (!animationPaused) frameId = window.requestAnimationFrame(drawFrame);
+    }
+
+    function startAnimation() {
+      if (!context) return;
+      if (frameId) window.cancelAnimationFrame(frameId);
+      frameId = 0;
+      if (animationPaused) {
+        drawFrame(0);
+      } else {
+        frameId = window.requestAnimationFrame(drawFrame);
+      }
+    }
+
+    function setScript(script) {
+      activeScript = script;
+      const sample = samples[script];
+      sampleGlyph.textContent = sample.glyph;
+      sampleGlyph.lang = script === "arabic" ? "ar" : "zgh";
+      sampleGlyph.dir = sample.direction;
+      sampleCaption.textContent = sample.caption;
+      canvasStatus.textContent = sample.status;
+      scriptButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.script === script));
+      });
+      if (script === "arabic") {
+        practicePrompt.innerHTML = "À essayer en arabe : <strong lang=\"ar\" dir=\"rtl\">سلام</strong><span>salām · paix / salut</span>";
+        practiceCanvas.setAttribute("aria-label", "Zone de dessin pour s’exercer à tracer des lettres arabes");
+        practiceInstructions.textContent = "Zone de dessin en écriture arabe. Posez le doigt ou le pointeur, puis faites glisser pour tracer. Les traits restent sur cet appareil et ne sont pas envoyés.";
+        practiceInput.lang = "ar";
+        practiceInput.dir = "rtl";
+        practiceInput.placeholder = "Écrivez ici…";
+        practiceInputLabel.textContent = "Ou saisissez du texte en arabe (la conversion n’est pas automatique)";
+      } else {
+        practicePrompt.innerHTML = "À essayer en tifinagh : <strong lang=\"zgh\">ⴰⵣⵓⵍ</strong><span>azul · bonjour</span>";
+        practiceCanvas.setAttribute("aria-label", "Zone de dessin pour s’exercer à tracer des lettres en tifinagh amazigh");
+        practiceInstructions.textContent = "Zone de dessin en tifinagh amazigh. Posez le doigt ou le pointeur, puis faites glisser pour tracer. Les traits restent sur cet appareil et ne sont pas envoyés.";
+        practiceInput.lang = "zgh";
+        practiceInput.dir = "ltr";
+        practiceInput.placeholder = "ⴰⵣⵓⵍ";
+        practiceInputLabel.textContent = "Ou saisissez du texte en tifinagh (la conversion n’est pas automatique)";
+      }
+      startAnimation();
+    }
+
+    scriptButtons.forEach((button) => {
+      button.addEventListener("click", () => setScript(button.dataset.script));
+    });
+
+    motionToggle.addEventListener("click", () => {
+      animationPaused = !animationPaused;
+      motionToggle.setAttribute("aria-pressed", String(animationPaused));
+      motionToggle.textContent = animationPaused ? "Reprendre l’animation" : "Mettre l’animation en pause";
+      startAnimation();
+    });
+
+    function resizePracticeCanvas() {
+      if (!practiceContext) return;
+      const bounds = practiceCanvas.getBoundingClientRect();
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      practiceCanvas.width = Math.round(bounds.width * pixelRatio);
+      practiceCanvas.height = Math.round(bounds.height * pixelRatio);
+      practiceContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      redrawStrokes();
+    }
+
+    function redrawStrokes() {
+      if (!practiceContext) return;
+      const width = practiceCanvas.clientWidth;
+      const height = practiceCanvas.clientHeight;
+      practiceContext.clearRect(0, 0, width, height);
+      practiceContext.lineWidth = 3;
+      practiceContext.lineCap = "round";
+      practiceContext.lineJoin = "round";
+      practiceContext.strokeStyle = "#164b38";
+
+      strokes.forEach((stroke) => {
+        if (!stroke.length) return;
+        practiceContext.beginPath();
+        practiceContext.moveTo(stroke[0].x * width, stroke[0].y * height);
+        stroke.slice(1).forEach((point) => {
+          practiceContext.lineTo(point.x * width, point.y * height);
+        });
+        if (stroke.length === 1) {
+          practiceContext.lineTo(stroke[0].x * width + 0.1, stroke[0].y * height + 0.1);
+        }
+        practiceContext.stroke();
+      });
+
+      undoButton.disabled = strokes.length === 0;
+    }
+
+    let activePointerId = null;
+    practiceCanvas.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      activePointerId = event.pointerId;
+      practiceCanvas.setPointerCapture(activePointerId);
+      const bounds = practiceCanvas.getBoundingClientRect();
+      strokes.push([{
+        x: Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)),
+        y: Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height))
+      }]);
+      redrawStrokes();
+    });
+
+    practiceCanvas.addEventListener("pointermove", (event) => {
+      if (event.pointerId !== activePointerId) return;
+      const bounds = practiceCanvas.getBoundingClientRect();
+      const stroke = strokes[strokes.length - 1];
+      stroke.push({
+        x: Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)),
+        y: Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height))
+      });
+      redrawStrokes();
+    });
+
+    function finishStroke(event) {
+      if (event.pointerId !== activePointerId) return;
+      activePointerId = null;
+      practiceStatus.textContent = "Trait ajouté. Le dessin reste dans votre navigateur.";
+    }
+
+    practiceCanvas.addEventListener("pointerup", finishStroke);
+    practiceCanvas.addEventListener("pointercancel", finishStroke);
+    practiceCanvas.addEventListener("lostpointercapture", () => {
+      activePointerId = null;
+    });
+
+    undoButton.addEventListener("click", () => {
+      strokes.pop();
+      redrawStrokes();
+      practiceStatus.textContent = strokes.length ? "Dernier trait annulé." : "Dessin effacé.";
+    });
+
+    document.querySelector("#clear-drawing").addEventListener("click", () => {
+      strokes.length = 0;
+      redrawStrokes();
+      practiceStatus.textContent = "Dessin effacé.";
+    });
+
+    reducedMotion.addEventListener("change", (event) => {
+      if (event.matches) {
+        animationPaused = true;
+        motionToggle.setAttribute("aria-pressed", "true");
+        motionToggle.textContent = "Reprendre l’animation";
+        startAnimation();
+      }
+    });
+
+    if ("ResizeObserver" in window) {
+      resizeObserver = new window.ResizeObserver(() => {
+        resizeCanvas();
+        startAnimation();
+        resizePracticeCanvas();
+      });
+      resizeObserver.observe(canvasStage);
+      resizeObserver.observe(practiceCanvas);
+    } else {
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        startAnimation();
+        resizePracticeCanvas();
+      });
+    }
+
+    resizeCanvas();
+    resizePracticeCanvas();
+    if (context) canvasStage.classList.add("is-ready");
+    motionToggle.setAttribute("aria-pressed", String(animationPaused));
+    if (animationPaused) motionToggle.textContent = "Reprendre l’animation";
+    startAnimation();
+  </script>
+</body>
+</html>

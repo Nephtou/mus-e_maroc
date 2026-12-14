@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f0">
+  <meta name="description" content="Parcourez les grandes périodes de l’histoire du Maroc, des premières dynasties à l’époque contemporaine.">
+  <title>L’histoire du Maroc — Maroc, terre de rencontres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f8f6f0;
+      --ink: #1d2922;
+      --muted: #72766d;
+      --green: #164b38;
+      --rust: #b94d35;
+      --gold: #d3aa67;
+      --line: rgba(29, 41, 34, .13);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+      --page-width: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .wrap { width: min(var(--page-width), calc(100% - 72px)); margin-inline: auto; }
+    .site-header { position: absolute; z-index: 2; inset: 0 0 auto; color: #fff; }
+    .nav-bar { min-height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.25); }
+    .brand { display: inline-flex; gap: 12px; align-items: center; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.72); border-radius: 50%; color: var(--gold); font-family: var(--serif); font-size: 19px; }
+    .brand-name { font-family: var(--serif); font-size: 18px; letter-spacing: .01em; }
+    .brand-name span { display: block; margin-top: 2px; font-family: var(--sans); font-size: 9px; letter-spacing: .22em; text-transform: uppercase; opacity: .76; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { color: rgba(255,255,255,.91); font-size: 12px; font-weight: 500; }
+    .nav-links a:hover { color: #e8c78f; }
+    .nav-cta { padding: 11px 17px; border: 1px solid rgba(255,255,255,.67); border-radius: 2px; font-size: 11px !important; }
+    .menu-toggle { display: none; padding: 10px 0 10px 10px; border: 0; background: transparent; color: white; font: inherit; cursor: pointer; }
+    .hero { position: relative; min-height: 540px; display: flex; align-items: end; overflow: hidden; padding: 150px 0 75px; background: #394334; color: white; }
+    .hero::before, .hero::after { position: absolute; inset: 0; content: ""; }
+    .hero::before { background: url("https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=2200&q=85") center 48% / cover no-repeat; }
+    .hero::after { background: linear-gradient(90deg, rgba(14,29,25,.79), rgba(19,31,25,.4) 60%, rgba(19,31,25,.12)), linear-gradient(0deg, rgba(18,30,24,.57), transparent 55%); }
+    .hero-content { position: relative; z-index: 1; }
+    .eyebrow, .section-label { margin: 0 0 17px; font-size: 10px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    .eyebrow { display: flex; align-items: center; gap: 11px; }
+    .eyebrow::before { width: 27px; height: 1px; background: var(--gold); content: ""; }
+    .hero h1 { max-width: 800px; margin: 23px 0 17px; font-family: var(--serif); font-size: clamp(54px, 8vw, 92px); font-weight: 400; letter-spacing: -.055em; line-height: 1; }
+    .hero h1 em { color: #e5c28a; font-weight: 400; }
+    .hero-intro { max-width: 550px; margin: 0; color: rgba(255,255,255,.85); font-size: 14px; line-height: 1.8; }
+    .history { padding: 90px 0 100px; }
+    .history-intro { max-width: 720px; margin-bottom: 48px; }
+    .section-label { color: var(--rust); }
+    .section-heading { max-width: 720px; margin: 0 0 18px; font-family: var(--serif); font-size: clamp(39px, 5vw, 58px); font-weight: 400; letter-spacing: -.04em; line-height: 1.12; }
+    .section-heading em { color: var(--green); font-weight: 400; }
+    .history-intro > p:last-child { max-width: 650px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .history-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 70px; align-items: start; }
+    .timeline { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px 76px; margin: 0; padding: 18px 0; list-style: none; }
+    .timeline-spiral { position: absolute; inset: 0 calc(50% - 22px); z-index: 0; width: 44px; height: 100%; overflow: visible; pointer-events: none; }
+    .timeline-spiral path { fill: none; stroke: var(--gold); stroke-width: 2; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
+    .timeline-item { position: relative; z-index: 1; min-width: 0; padding: 23px; border: 1px solid var(--line); background: #eeece4; scroll-margin-top: 105px; }
+    .timeline-item:nth-of-type(even) { grid-column: 2; transform: translateY(28px); }
+    .timeline-item:nth-of-type(odd) { grid-column: 1; }
+    .timeline-item::after { position: absolute; top: 31px; width: 13px; height: 13px; border: 3px solid var(--paper); border-radius: 50%; background: var(--rust); box-shadow: 0 0 0 1px var(--rust); content: ""; }
+    .timeline-item:nth-of-type(odd)::after { right: -45px; }
+    .timeline-item:nth-of-type(even)::after { left: -45px; }
+    .timeline-year { display: block; margin-bottom: 9px; color: var(--rust); font-family: var(--serif); font-size: 18px; }
+    .timeline-item h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 24px; font-weight: 500; }
+    .timeline-item p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .quick-facts { padding: 80px 0 90px; background: #eeece4; }
+    .quick-facts-intro { max-width: 720px; margin-bottom: 38px; }
+    .facts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .facts-panel { padding: 24px; border: 1px solid var(--line); background: var(--paper); }
+    .facts-panel h3 { margin: 0 0 19px; font-family: var(--serif); font-size: 25px; font-weight: 400; }
+    .fact-list { display: grid; gap: 17px; margin: 0; padding: 0; list-style: none; }
+    .fact-list li { padding-top: 13px; border-top: 1px solid var(--line); }
+    .fact-list strong { display: block; margin-bottom: 4px; color: var(--green); font-family: var(--serif); font-size: 18px; font-weight: 500; }
+    .fact-list span { display: block; color: var(--muted); font-size: 11px; line-height: 1.75; }
+    .period-links { display: grid; gap: 10px; }
+    .period-links a { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); color: var(--green); font-size: 11px; font-weight: 600; }
+    .period-links a span { color: var(--rust); font-family: var(--serif); font-size: 15px; }
+    .history-aside { position: sticky; top: 28px; padding: 25px; background: #eeece4; }
+    .history-aside h2 { margin: 0 0 12px; font-family: var(--serif); font-size: 23px; font-weight: 400; }
+    .history-aside p { margin: 0 0 18px; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-size: 11px; font-weight: 700; }
+    .text-link span { color: var(--rust); }
+    .closing { padding: 75px 0; background: var(--green); color: white; text-align: center; }
+    .closing p { margin: 0 0 13px; color: #e5c28a; font-size: 10px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    .closing h2 { margin: 0 0 23px; font-family: var(--serif); font-size: clamp(36px, 5vw, 56px); font-weight: 400; }
+    .closing h2 em { color: #e5c28a; font-weight: 400; }
+    .button-primary { display: inline-flex; gap: 12px; align-items: center; padding: 14px 19px; border: 1px solid #e8c891; color: white; font-size: 11px; font-weight: 700; }
+    .button-primary:hover { background: #e8c891; color: var(--ink); }
+    .site-footer { padding: 24px 0; background: #e9e6dd; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .footer-brand { font-family: var(--serif); font-size: 16px; }
+    .footer-copy, .footer-note { color: var(--muted); font-size: 9px; }
+    @media (max-width: 1100px) {
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 10px; }
+      .nav-cta { padding-inline: 10px; }
+    }
+    @media (max-width: 850px) {
+      .wrap { width: min(var(--page-width), calc(100% - 48px)); }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 9px; }
+      .history-grid { grid-template-columns: minmax(0, 1fr) 250px; gap: 35px; }
+      .timeline { gap: 20px 56px; }
+      .timeline-item { padding: 19px; }
+      .timeline-item h2 { font-size: 21px; }
+      .timeline-item:nth-of-type(odd)::after { right: -35px; }
+      .timeline-item:nth-of-type(even)::after { left: -35px; }
+      .facts-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 40px); }
+      .nav-bar { min-height: 71px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .brand-name { font-size: 16px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; }
+      .nav-links { position: absolute; top: 70px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 20px 18px; background: #19372c; }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.13); font-size: 12px; }
+      .nav-links .nav-cta { margin-top: 11px; padding-inline: 12px; border: 1px solid rgba(255,255,255,.38); text-align: center; }
+      .hero { min-height: 540px; padding: 130px 0 55px; }
+      .hero h1 { font-size: clamp(51px, 14vw, 73px); }
+      .history { padding: 70px 0; }
+      .history-grid { grid-template-columns: 1fr; gap: 35px; }
+      .history-aside { position: static; }
+      .timeline { grid-template-columns: 1fr; gap: 14px; padding-left: 25px; }
+      .timeline-spiral { inset: 0 auto 0 1px; width: 15px; }
+      .timeline-spiral path { stroke-width: 1.5; }
+      .timeline-item, .timeline-item:nth-of-type(even), .timeline-item:nth-of-type(odd) { grid-column: 1; transform: none; }
+      .timeline-item { padding: 19px; }
+      .timeline-item:nth-of-type(odd)::after, .timeline-item:nth-of-type(even)::after { top: 27px; right: auto; left: -32px; width: 11px; height: 11px; }
+      .timeline-item h2 { font-size: 21px; }
+      .quick-facts { padding: 65px 0; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="index.html#accueil" aria-label="Retour au site Maroc, terre de rencontres">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span class="brand-name">Maroc, terre de rencontres<span>Carnet de voyage · 2030</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Ouvrir le menu">
+        <svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        Menu
+      </button>
+      <nav class="nav-links" id="navigation" aria-label="Navigation principale">
+        <a href="index.html#escales">Les escales</a>
+        <a href="arts.html">Arts</a>
+        <a href="musique.html">Musique</a>
+        <a href="ecritures.html">Écritures</a>
+        <a href="index.html#histoire">Patrimoine</a>
+        <a href="histoire.html" aria-current="page">Histoire</a>
+        <a href="musee.html">Musée</a>
+        <a class="nav-cta" href="index.html#carnet">Préparer son voyage&nbsp; ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="history-title">
+      <div class="wrap hero-content">
+        <p class="eyebrow">Des siècles de rencontres</p>
+        <h1 id="history-title">L’histoire du Maroc,<br><em>des origines à nos jours.</em></h1>
+        <p class="hero-intro">Au carrefour de l’Afrique, de la Méditerranée et de l’Atlantique, le Maroc s’est construit par les échanges, les dynasties et la rencontre de plusieurs cultures.</p>
+      </div>
+    </section>
+
+    <section class="history" aria-labelledby="history-overview">
+      <div class="wrap">
+        <div class="history-intro">
+          <p class="section-label">Une mémoire en mouvement</p>
+          <h2 class="section-heading" id="history-overview">Un pays façonné <em>au fil du temps.</em></h2>
+          <p>Des premiers peuplements aux villes impériales, des routes caravanières à l’époque contemporaine, chaque période a laissé ses traces dans les paysages, les langues et les traditions du Maroc.</p>
+        </div>
+        <div class="history-grid">
+          <div class="timeline" role="list" aria-label="Frise chronologique en spirale">
+            <svg class="timeline-spiral" viewBox="0 0 44 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d="M22 0 C22 45 4 45 4 90 S40 135 40 180 S4 225 4 270 S40 315 40 360 S4 405 4 450 S40 495 40 540 S4 585 4 630 S40 675 40 720 S4 765 4 810 S40 855 40 900 S22 945 22 1000"/>
+            </svg>
+            <article class="timeline-item" role="listitem">
+              <span class="timeline-year">Antiquité</span>
+              <div><h2>Les premiers royaumes</h2><p>Le territoire est habité depuis la préhistoire. Les populations amazighes y développent des sociétés et des royaumes anciens. Les échanges avec les Phéniciens puis les Romains relient certaines régions aux réseaux méditerranéens ; Volubilis en conserve des vestiges remarquables.</p></div>
+            </article>
+            <article class="timeline-item" id="premieres-dynasties" role="listitem">
+              <span class="timeline-year">VIIIᵉ–IXᵉ s.</span>
+              <div><h2>Les premières dynasties</h2><p>À partir du VIIIᵉ siècle, l’islam s’implante au Maghreb. Idriss Ier fonde une principauté dans le nord du Maroc ; son fils Idriss II contribue au développement de Fès, qui devient une capitale et un important foyer religieux, intellectuel et commercial.</p></div>
+            </article>
+            <article class="timeline-item" id="age-grandes-cites" role="listitem">
+              <span class="timeline-year">XIᵉ–XIIᵉ s.</span>
+              <div><h2>L’âge des grandes cités</h2><p>Venus du Sahara et du sud marocain, les Almoravides fondent Marrakech au XIᵉ siècle et en font une capitale rayonnante. Sous les dynasties suivantes, les grandes villes se développent à leur tour : les Almohades marquent Marrakech et Rabat de monuments majeurs, tandis que les Mérinides contribuent au rayonnement de Fès. Les routes commerciales relient le Maghreb à l’Afrique subsaharienne et à la Méditerranée.</p></div>
+            </article>
+            <article class="timeline-item" role="listitem">
+              <span class="timeline-year">XIIᵉ–XIIIᵉ s.</span>
+              <div><h2>Le temps des Almohades</h2><p>La dynastie almohade étend son autorité sur une grande partie du Maghreb et d’al-Andalus. De grands projets architecturaux marquent cette époque, notamment la tour Hassan à Rabat, commencée sous le règne de Yacoub al-Mansour.</p></div>
+            </article>
+            <article class="timeline-item" id="merinides" role="listitem">
+              <span class="timeline-year">XIIIᵉ–XVᵉ s.</span>
+              <div><h2>Les Mérinides et le rayonnement de Fès</h2><p>Les Mérinides font de Fès une capitale majeure. Ils y fondent des médersas et soutiennent les arts, l’architecture et l’enseignement. La médina et ses monuments témoignent encore de cet héritage urbain et intellectuel.</p></div>
+            </article>
+            <article class="timeline-item" role="listitem">
+              <span class="timeline-year">XVIᵉ s.</span>
+              <div><h2>Les Saadiens</h2><p>Depuis Marrakech, les Saadiens consolident leur pouvoir et développent des relations commerciales et diplomatiques. Les tombeaux saadiens illustrent le raffinement artistique de leur époque.</p></div>
+            </article>
+            <article class="timeline-item" id="alaouites" role="listitem">
+              <span class="timeline-year">Depuis 1666</span>
+              <div><h2>La dynastie alaouite</h2><p>La dynastie alaouite unifie progressivement le pays au XVIIᵉ siècle. Le Maroc poursuit depuis une histoire politique et culturelle singulière, tout en maintenant des relations avec l’Afrique, l’Europe et le monde méditerranéen.</p></div>
+            </article>
+            <article class="timeline-item" id="protectorat" role="listitem">
+              <span class="timeline-year">1912–1956</span>
+              <div><h2>Protectorat et indépendance</h2><p>En 1912, le traité de Fès instaure le protectorat français ; le nord et le sud connaissent également des zones sous administration espagnole. Après plusieurs décennies de mobilisation politique et sociale, le Maroc recouvre son indépendance en 1956.</p></div>
+            </article>
+            <article class="timeline-item" id="patrimoine-vivant" role="listitem">
+              <span class="timeline-year">Aujourd’hui</span>
+              <div><h2>Un patrimoine vivant</h2><p>Le Maroc contemporain poursuit son évolution en faisant vivre des héritages multiples. Ses villes, ses langues, ses arts et ses savoir-faire racontent une histoire toujours en mouvement.</p></div>
+            </article>
+          </div>
+          <aside class="history-aside">
+            <h2>Des lieux pour lire l’histoire</h2>
+            <p>Les médinas de Fès et de Marrakech, la tour Hassan à Rabat, Volubilis et le ksar d’Aït-ben-Haddou donnent corps à ces récits. Le patrimoine se découvre aussi au contact des habitants et des artisans.</p>
+            <a class="text-link" href="index.html#escales">Explorer les escales <span aria-hidden="true">↗</span></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section class="quick-facts" aria-labelledby="repères-title">
+      <div class="wrap">
+        <div class="quick-facts-intro">
+          <p class="section-label">Repères historiques</p>
+          <h2 class="section-heading" id="repères-title">Dates, figures et <em>grandes périodes.</em></h2>
+        </div>
+        <div class="facts-grid">
+          <article class="facts-panel" aria-labelledby="dates-title">
+            <h3 id="dates-title">Dates clés</h3>
+            <ul class="fact-list">
+              <li><strong>789</strong><span>Début du règne d’Idriss Ier, repère traditionnel de la fondation de l’État idrisside.</span></li>
+              <li><strong>859</strong><span>Fondation de la mosquée-université al-Qarawiyyin à Fès, associée à Fatima al-Fihri.</span></li>
+              <li><strong>XIᵉ siècle</strong><span>Fondation de Marrakech sous les Almoravides, qui en font leur capitale.</span></li>
+              <li><strong>1912 · 1956</strong><span>Protectorats instaurés, puis indépendance du Maroc.</span></li>
+              <li><strong>1975</strong><span>Marche verte, moment majeur de l’histoire contemporaine du pays.</span></li>
+            </ul>
+          </article>
+          <article class="facts-panel" aria-labelledby="figures-title">
+            <h3 id="figures-title">Figures marquantes</h3>
+            <ul class="fact-list">
+              <li><strong>Fatima al-Fihri</strong><span>Figure associée à la fondation d’al-Qarawiyyin au IXᵉ siècle.</span></li>
+              <li><strong>Ibn Battuta (1304–1368/69)</strong><span>Voyageur né à Tanger, dont les récits décrivent le monde médiéval.</span></li>
+              <li><strong>Abdelkrim al-Khattabi (1882–1963)</strong><span>Chef rifain et figure de la résistance anticoloniale.</span></li>
+              <li><strong>Fatima Mernissi (1940–2015)</strong><span>Sociologue et écrivaine marocaine, reconnue à l’international.</span></li>
+            </ul>
+          </article>
+          <article class="facts-panel" aria-labelledby="periods-title">
+            <h3 id="periods-title">Les grandes périodes</h3>
+            <nav class="period-links" aria-label="Accès aux périodes historiques">
+              <a href="#premieres-dynasties">Premiers royaumes et Idrissides <span>VIIIᵉ–IXᵉ s.</span></a>
+              <a href="#age-grandes-cites">Almoravides, Almohades et grandes cités <span>XIᵉ–XIIIᵉ s.</span></a>
+              <a href="#merinides">Mérinides et Saadiens <span>XIIIᵉ–XVIᵉ s.</span></a>
+              <a href="#alaouites">Dynastie alaouite <span>Depuis 1666</span></a>
+              <a href="#protectorat">Protectorat, indépendance et Maroc actuel <span>1912–aujourd’hui</span></a>
+            </nav>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="closing">
+      <div class="wrap">
+        <p>Le voyage continue</p>
+        <h2>Une histoire à découvrir <em>sur place.</em></h2>
+        <a class="button-primary" href="index.html#escales">Choisir une escale <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span class="footer-brand">Maroc, terre de rencontres.</span>
+      <span class="footer-copy">Un carnet pour voyager autrement · 2030</span>
+      <span class="footer-note">Un projet éditorial indépendant, conçu pour les voyageurs.</span>
+    </div>
+  </footer>
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".nav-links");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Ouvrir le menu" : "Fermer le menu");
+      navigation.classList.toggle("is-open", !isOpen);
+    });
+  </script>
+</body>
+</html>

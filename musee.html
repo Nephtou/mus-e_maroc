@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b18">
+  <meta name="description" content="Explorez les grandes dates du football marocain dans un musée virtuel interactif.">
+  <title>Le football marocain — Musée virtuel</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #101b18;
+      --panel: #182622;
+      --cream: #f3eddf;
+      --muted: #a7b0a7;
+      --gold: #d7b76b;
+      --red: #d94d3f;
+      --green: #2f7955;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--night);
+      color: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+
+    .topbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(243, 237, 223, .12);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+    .brand-mark {
+      width: 35px; height: 35px; display: grid; place-items: center;
+      border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-size: 17px;
+    }
+    .topbar nav { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 13px; }
+    .topbar nav a:hover, .topbar nav a:focus-visible { color: var(--gold); }
+
+    .intro { padding: 75px 0 42px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 30px; }
+    .eyebrow { color: var(--gold); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
+    h1 { margin: 18px 0 16px; max-width: 720px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(42px, 6vw, 76px); font-weight: 400; line-height: .98; letter-spacing: -.045em; }
+    h1 em { color: var(--gold); font-weight: 400; }
+    .intro p { max-width: 570px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .intro-note { color: var(--muted); font-size: 12px; text-align: right; line-height: 1.8; }
+    .intro-note strong { display: block; color: var(--cream); font-family: Georgia, serif; font-size: 27px; font-weight: 400; }
+
+    .museum {
+      position: relative; height: min(68vw, 660px); min-height: 500px; overflow: hidden;
+      border: 1px solid rgba(243, 237, 223, .14); border-radius: 5px; background: #111915;
+      box-shadow: 0 25px 80px rgba(0,0,0,.25);
+    }
+    #museumCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+    .museum-top {
+      position: absolute; z-index: 2; top: 18px; left: 20px; right: 20px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; pointer-events: none;
+    }
+    .museum-label { color: var(--muted); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+    .museum-label span { color: var(--gold); }
+    .corridor-tabs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; pointer-events: auto; }
+    .corridor-tab {
+      padding: 9px 12px; border: 1px solid rgba(243,237,223,.23); border-radius: 2px;
+      background: rgba(16,27,24,.82); color: var(--cream); font-size: 10px; letter-spacing: .08em;
+      text-transform: uppercase; cursor: pointer; backdrop-filter: blur(8px);
+    }
+    .corridor-tab:hover, .corridor-tab:focus-visible, .corridor-tab[aria-pressed="true"] {
+      border-color: var(--gold); color: var(--gold); outline: none;
+    }
+    .museum-caption {
+      position: absolute; z-index: 2; left: 20px; bottom: 18px; max-width: 380px;
+      padding: 13px 16px; border-left: 2px solid var(--gold);
+      background: rgba(16,27,24,.82); color: var(--muted); font-size: 11px; line-height: 1.5;
+      backdrop-filter: blur(8px);
+    }
+    .museum-caption strong { display: block; margin-bottom: 4px; color: var(--cream); font-family: Georgia,serif; font-size: 19px; font-weight: 400; }
+    .walk-controls {
+      position: absolute; z-index: 2; right: 20px; bottom: 18px;
+      display: grid; grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(2, 42px); gap: 5px; pointer-events: auto;
+    }
+    .walk-controls button {
+      border: 1px solid rgba(243,237,223,.3); border-radius: 3px; background: rgba(16,27,24,.83);
+      color: var(--cream); cursor: pointer; backdrop-filter: blur(8px);
+    }
+    .walk-controls button:hover, .walk-controls button:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
+    #walkForward { grid-column: 2; grid-row: 1; }
+    #turnLeft { grid-column: 1; grid-row: 2; }
+    #walkBack { grid-column: 2; grid-row: 2; }
+    #turnRight { grid-column: 3; grid-row: 2; }
+    .museum-help {
+      position: absolute; z-index: 2; top: 78px; left: 50%; transform: translateX(-50%);
+      color: rgba(243,237,223,.7); font-size: 10px; letter-spacing: .08em; text-align: center;
+      pointer-events: none; text-shadow: 0 1px 5px #000;
+    }
+    .museum-error {
+      position: absolute; z-index: 3; inset: auto 20px 95px; display: none; padding: 12px;
+      border: 1px solid rgba(217,77,63,.55); background: rgba(16,27,24,.92); color: var(--cream); font-size: 12px;
+    }
+
+    .below { display: flex; justify-content: space-between; align-items: center; padding: 20px 2px 0; color: var(--muted); font-size: 12px; }
+    .below strong { color: var(--cream); font-weight: 500; }
+    .catalogue { margin-top: 20px; }
+    .catalogue summary { color: var(--gold); font-size: 12px; cursor: pointer; }
+    .catalogue-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+    .catalogue-list button {
+      padding: 12px; border: 1px solid rgba(243,237,223,.15); background: var(--panel); color: var(--cream);
+      text-align: left; cursor: pointer;
+    }
+    .catalogue-list button:hover, .catalogue-list button:focus-visible { border-color: var(--gold); outline: none; }
+    .catalogue-list span { display: block; margin-bottom: 5px; color: var(--gold); font-size: 10px; }
+    .catalogue-list strong { font-family: Georgia,serif; font-size: 15px; font-weight: 400; }
+    .trophy-note { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .timeline { margin: 76px 0 86px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; }
+    h2 { margin: 0; font-family: Georgia,serif; font-size: clamp(30px, 4vw, 42px); font-weight: 400; }
+    .section-heading p { max-width: 390px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .timeline-list { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgba(243,237,223,.2); }
+    .timeline-item { position: relative; padding: 21px 18px 0 0; color: var(--muted); font-size: 12px; }
+    .timeline-item::before { content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px rgba(215,183,107,.4); }
+    .timeline-item strong { display: block; margin-bottom: 9px; color: var(--gold); font-family: Georgia,serif; font-size: 20px; font-weight: 400; }
+    .timeline-item span { display: block; max-width: 165px; line-height: 1.6; }
+    footer { border-top: 1px solid rgba(243,237,223,.12); padding: 20px 0 28px; color: var(--muted); font-size: 11px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 20px; }
+
+    dialog {
+      width: min(500px, calc(100% - 32px)); padding: 0; border: 1px solid rgba(215,183,107,.45);
+      border-radius: 4px; background: #182622; color: var(--cream); box-shadow: 0 25px 100px rgba(0,0,0,.7);
+    }
+    dialog::backdrop { background: rgba(5,10,8,.78); backdrop-filter: blur(5px); }
+    .dialog-inner { padding: 30px; }
+    .dialog-top { display: flex; justify-content: space-between; align-items: start; gap: 15px; }
+    .dialog-year { color: var(--gold); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+    dialog h2 { margin: 11px 0 14px; font-size: 35px; }
+    dialog p { color: #bbc2b8; font-size: 14px; line-height: 1.8; }
+    .close-button { border: 0; background: transparent; color: var(--muted); font-size: 24px; cursor: pointer; }
+    .close-button:hover { color: var(--cream); }
+    .dialog-fact { margin-top: 22px; padding: 15px 17px; border-left: 2px solid var(--gold); background: rgba(215,183,107,.07); color: var(--cream); font-size: 12px; line-height: 1.6; }
+    .photo-credit { margin: 15px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .photo-credit a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 32px, 540px); }
+      .topbar { height: 68px; }
+      .topbar nav { gap: 15px; }
+      .topbar nav a:first-child { display: none; }
+      .intro { padding-top: 54px; grid-template-columns: 1fr; }
+      .intro-note { display: none; }
+      .museum { height: min(76vh, 640px); min-height: 490px; }
+      .museum-top { top: 13px; left: 12px; right: 12px; display: block; }
+      .corridor-tabs { justify-content: flex-start; margin-top: 10px; gap: 5px; }
+      .corridor-tab { padding: 8px 9px; font-size: 9px; }
+      .museum-caption { left: 12px; bottom: 106px; max-width: calc(100% - 24px); padding: 10px 12px; font-size: 10px; }
+      .museum-caption strong { font-size: 17px; }
+      .walk-controls { grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(2, 38px); }
+      .walk-controls { right: 12px; bottom: 12px; }
+      .museum-help { top: 114px; width: calc(100% - 24px); font-size: 9px; }
+      .below { gap: 20px; align-items: start; line-height: 1.6; }
+      .catalogue-list { grid-template-columns: repeat(2, 1fr); }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 12px; }
+      .timeline-list { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid rgba(243,237,223,.2); margin-left: 3px; }
+      .timeline-item { padding: 0 0 25px 23px; }
+      .timeline-item::before { top: 4px; left: -4px; }
+      .timeline-item span { max-width: none; }
+      footer .wrap { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="index.html" aria-label="Retour à l'accueil Maroc, terre de rencontres">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>Musée du football<br>marocain</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="#galerie">La galerie</a>
+      <a href="#reperes">Repères</a>
+      <a href="musee.html" aria-current="page">Musée</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro wrap" aria-labelledby="page-title">
+      <div>
+        <div class="eyebrow">Une passion, une nation · Depuis 1956</div>
+        <h1 id="page-title">Le Maroc, <em>terre de football.</em></h1>
+        <p>Des premiers pas des Lions de l’Atlas aux exploits qui ont fait vibrer tout un continent : entrez dans une histoire de courage, de fierté et de jeu.</p>
+      </div>
+      <div class="intro-note"><strong>5 couloirs</strong>Un voyage à travers les époques</div>
+    </section>
+
+    <section class="museum wrap" id="galerie" aria-label="Musée 3D interactif">
+      <canvas id="museumCanvas" aria-label="Vue 3D du musée : cliquez sur un tableau pour lire son histoire"></canvas>
+      <div class="museum-top">
+        <div class="museum-label"><span>01</span> &nbsp; Musée des Lions de l’Atlas</div>
+        <div class="corridor-tabs" role="group" aria-label="Choisir un couloir">
+          <button class="corridor-tab" type="button" data-corridor="0" aria-pressed="true">Les origines</button>
+          <button class="corridor-tab" type="button" data-corridor="1" aria-pressed="false">L’Afrique</button>
+          <button class="corridor-tab" type="button" data-corridor="2" aria-pressed="false">Le monde</button>
+          <button class="corridor-tab" type="button" data-corridor="3" aria-pressed="false">Les Lionnes</button>
+          <button class="corridor-tab" type="button" data-corridor="4" aria-pressed="false">Les légendes</button>
+        </div>
+      </div>
+      <div class="museum-caption" id="museumCaption" aria-live="polite">
+        <strong>Couloir des origines</strong>
+        <span>Les premiers pas du football marocain.</span>
+      </div>
+      <div class="museum-help">CLIQUEZ SUR UN TABLEAU · GLISSEZ POUR REGARDER AUTOUR · WASD POUR AVANCER</div>
+      <div class="walk-controls" aria-label="Commandes de déplacement">
+        <button id="walkForward" type="button" aria-label="Avancer">↑</button>
+        <button id="turnLeft" type="button" aria-label="Regarder à gauche">↶</button>
+        <button id="walkBack" type="button" aria-label="Reculer">↓</button>
+        <button id="turnRight" type="button" aria-label="Regarder à droite">↷</button>
+      </div>
+      <div class="museum-error" id="museumError" role="alert"></div>
+    </section>
+
+    <div class="below wrap">
+      <span><strong>Explorez librement</strong> — choisissez un couloir et approchez-vous des œuvres.</span>
+      <span>WASD / flèches • glisser pour regarder</span>
+    </div>
+    <details class="catalogue wrap">
+      <summary>Parcourir les œuvres par titre</summary>
+      <div class="catalogue-list">
+        <button type="button" data-story="0"><span>1956 · Les fondations</span><strong>Un royaume, un ballon</strong></button>
+        <button type="button" data-story="1"><span>1970 · Mexico</span><strong>Cap sur le monde</strong></button>
+        <button type="button" data-story="2"><span>1976 · Éthiopie</span><strong>Champions d’Afrique</strong></button>
+        <button type="button" data-story="3"><span>1986 · Mexico</span><strong>Une porte s’ouvre</strong></button>
+        <button type="button" data-story="4"><span>2022 · Qatar</span><strong>Le monde à nos pieds</strong></button>
+        <button type="button" data-story="5"><span>2022 · Maroc</span><strong>Les Lionnes en finale</strong></button>
+        <button type="button" data-story="6"><span>2024 · Paris</span><strong>Un nouvel horizon</strong></button>
+        <button type="button" data-story="7"><span>8 trophées listés</span><strong>Ahmed Faras</strong></button>
+        <button type="button" data-story="8"><span>11 trophées listés</span><strong>Noureddine Naybet</strong></button>
+        <button type="button" data-story="9"><span>5 titres Ajax / Chelsea</span><strong>Hakim Ziyech</strong></button>
+        <button type="button" data-story="10"><span>2 Europa Leagues</span><strong>Yassine Bounou</strong></button>
+      </div>
+    </details>
+    <p class="trophy-note wrap">Les compteurs des portraits correspondent aux trophées majeurs listés sur chaque fiche ; ils ne représentent pas le total des victoires en match.</p>
+
+    <section class="timeline wrap" id="reperes" aria-labelledby="timeline-title">
+      <div class="section-heading">
+        <div><div class="eyebrow">Les grandes dates</div><h2 id="timeline-title">Une histoire en mouvement</h2></div>
+        <p>Des jalons qui racontent l’ascension du football marocain, sur la scène africaine comme internationale.</p>
+      </div>
+      <div class="timeline-list">
+        <div class="timeline-item"><strong>1956</strong><span>Création de la Fédération Royale Marocaine de Football après l’indépendance.</span></div>
+        <div class="timeline-item"><strong>1970</strong><span>Première participation du Maroc à une phase finale de Coupe du monde.</span></div>
+        <div class="timeline-item"><strong>1976</strong><span>Les Lions de l’Atlas remportent la Coupe d’Afrique des nations.</span></div>
+        <div class="timeline-item"><strong>1986</strong><span>Première nation africaine à atteindre les huitièmes de finale du Mondial.</span></div>
+        <div class="timeline-item"><strong>2022</strong><span>Le Maroc devient la première nation africaine en demi-finale d’une Coupe du monde.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>Musée virtuel du football marocain</span><span>Une histoire de passion et de fierté 🇲🇦</span></div></footer>
+
+  <dialog id="storyDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <div><div class="dialog-year" id="dialogYear"></div><h2 id="dialogTitle"></h2></div>
+        <button class="close-button" id="closeDialog" type="button" aria-label="Fermer">×</button>
+      </div>
+      <p id="dialogBody"></p>
+      <div class="dialog-fact" id="dialogFact"></div>
+      <p class="photo-credit" id="photoCredit" hidden></p>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script>
+    const stories = [
+      {
+        year: "1956 · Les fondations",
+        title: "Un royaume, un ballon",
+        body: "Au lendemain de l’indépendance, le football devient un symbole d’unité. La Fédération Royale Marocaine de Football est fondée en 1956 et la sélection nationale prend peu à peu sa place sur la scène internationale.",
+        fact: "Le Maroc rejoint la FIFA en 1960.",
+        corridor: 0,
+        color: "#d7b76b",
+        slogan: "DIMA MAGHRIB"
+      },
+      {
+        year: "1970 · Mexico",
+        title: "Cap sur le monde",
+        body: "Pour sa première phase finale de Coupe du monde, le Maroc se mesure aux meilleures équipes de la planète. Cette aventure ouvre une nouvelle page pour les Lions de l’Atlas.",
+        fact: "Le Maroc est la première sélection africaine à se qualifier pour une Coupe du monde depuis l’indépendance.",
+        corridor: 0,
+        color: "#e5d7b2",
+        slogan: "DIMA MAGHRIB"
+      },
+      {
+        year: "1976 · Éthiopie",
+        title: "Champions d’Afrique",
+        body: "Au terme d’un parcours remarquable, le Maroc soulève la Coupe d’Afrique des nations. Une victoire collective qui installe les Lions de l’Atlas parmi les grandes équipes du continent.",
+        fact: "Le Maroc remporte la CAN 1976 au terme d’une poule finale disputée sous forme de championnat.",
+        corridor: 1,
+        color: "#d7b76b",
+        slogan: "DIMA MAGHRIB"
+      },
+      {
+        year: "1986 · Mexico",
+        title: "Une porte s’ouvre",
+        body: "Solide et audacieuse, la sélection marocaine réalise un parcours historique au Mexique. Elle termine première de son groupe, devant l’Angleterre, la Pologne et le Portugal, avant de s’incliner face à l’Allemagne de l’Ouest.",
+        fact: "Le Maroc devient la première nation africaine à franchir la phase de groupes d’une Coupe du monde.",
+        corridor: 1,
+        color: "#cf6655",
+        slogan: "DIMA MAGHRIB"
+      },
+      {
+        year: "2022 · Qatar",
+        title: "Le monde à nos pieds",
+        body: "Porté par une équipe solidaire et des supporters venus du monde entier, le Maroc enchaîne les exploits au Qatar. Son parcours unit le pays et inspire des millions de personnes.",
+        fact: "Le Maroc est la première équipe africaine et arabe à atteindre les demi-finales d’une Coupe du monde.",
+        corridor: 2,
+        color: "#d7b76b",
+        slogan: "DIMA MAGHRIB"
+      },
+      {
+        year: "2022 · Maroc",
+        title: "Les Lionnes en finale",
+        body: "À domicile, l’équipe nationale féminine signe une campagne mémorable en Coupe d’Afrique des nations. Sa place en finale révèle une nouvelle génération et fait grandir le football féminin marocain.",
+        fact: "Le Maroc atteint pour la première fois la finale de la CAN féminine en 2022.",
+        corridor: 3,
+        color: "#d7b76b",
+        slogan: "DIMA LES LIONNES"
+      },
+      {
+        year: "2024 · Paris",
+        title: "Un nouvel horizon",
+        body: "Les Lionnes de l’Atlas disputent leurs premiers Jeux olympiques et franchissent la phase de groupes. Une étape importante qui prolonge l’élan du football féminin marocain sur la scène internationale.",
+        fact: "Le Maroc participe pour la première fois au tournoi olympique féminin de football en 2024.",
+        corridor: 3,
+        color: "#cf6655",
+        slogan: "DIMA LES LIONNES"
+      },
+      {
+        kind: "player",
+        year: "Légende · 1965–1982",
+        title: "Ahmed Faras",
+        body: "Avant-centre emblématique de Chabab Mohammédia et capitaine du Maroc, Ahmed Faras a mené les Lions de l’Atlas au sacre continental de 1976. Il a aussi été désigné Joueur africain de l’année en 1975.",
+        fact: "8 trophées recensés dans le palmarès affiché, dont la CAN 1976 et deux Coupes du Trône.",
+        trophyCount: 8,
+        trophyScope: "Titres listés avec Chabab Mohammédia et le Maroc.",
+        trophies: "Botola 1980 · Coupes du Trône 1972 et 1975 · Supercoupe du Maroc 1975 · Coupe des vainqueurs de coupe du Maghreb 1973 · CAN 1976 · Coupe Kuneitra 1974 · Jeux panarabes 1976.",
+        role: "Avant-centre · capitaine du Maroc",
+        clubLabel: "Chabab Mohammédia · Maroc",
+        trophyHighlight: "CAN 1976 · Joueur africain de l’année 1975",
+        plaqueText: "8 TITRES",
+        photoUrl: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Ahmed_Faras%2C_Le360_-_Jun_10%2C_2019.jpg",
+        photoAuthor: "Le360",
+        photoLicense: "CC BY 3.0",
+        photoLicenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+        photoPage: "https://commons.wikimedia.org/wiki/File:Ahmed_Faras,_Le360_-_Jun_10,_2019.jpg",
+        corridor: 4,
+        color: "#d7b76b",
+        portraitStyle: 0
+      },
+      {
+        kind: "player",
+        year: "Légende · 1989–2006",
+        title: "Noureddine Naybet",
+        body: "Défenseur central et capitaine du Maroc, Naybet s’est illustré avec le Wydad de Casablanca puis en Europe, notamment au Deportivo La Coruña, où il a remporté le championnat d’Espagne.",
+        fact: "11 trophées listés avec le Wydad, Nantes, le Sporting CP et le Deportivo La Coruña.",
+        trophyCount: 11,
+        trophyScope: "Titres majeurs cités dans les clubs présentés.",
+        trophies: "3 Botola · Ligue des champions CAF 1992 · Coupe nationale avec Nantes · Coupe nationale et Supercoupe du Portugal avec le Sporting · Liga 2000 · Coupe du Roi · 2 Supercoupes d’Espagne.",
+        role: "Défenseur central · capitaine du Maroc",
+        clubLabel: "Wydad · Nantes · Sporting · Deportivo",
+        trophyHighlight: "Liga 2000 · Ligue des champions CAF 1992",
+        plaqueText: "11 TITRES",
+        photoUrl: "https://upload.wikimedia.org/wikipedia/commons/1/19/%D9%86%D9%88%D8%B1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%A7%D9%84%D9%86%D9%8A%D8%A8%D8%AA_%28cropped%29.jpg",
+        photoAuthor: "Aldar.ma",
+        photoLicense: "CC BY-SA 4.0",
+        photoLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        photoPage: "https://commons.wikimedia.org/wiki/File:%D9%86%D9%88%D8%B1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%A7%D9%84%D9%86%D9%8A%D8%A8%D8%AA_%28cropped%29.jpg",
+        corridor: 4,
+        color: "#e5d7b2",
+        portraitStyle: 1
+      },
+      {
+        kind: "player",
+        year: "Légende · Ajax et Chelsea",
+        title: "Hakim Ziyech",
+        body: "Meneur de jeu marocain à la qualité de passe remarquée, Ziyech a marqué son passage à l’Ajax avant de rejoindre Chelsea. Il faisait partie de l’équipe de Chelsea sacrée en Ligue des champions en 2021.",
+        fact: "5 titres majeurs détaillés ici avec l’Ajax et Chelsea, remportés entre 2019 et 2021.",
+        trophyCount: 5,
+        trophyScope: "Sélection de titres Ajax / Chelsea, et non total de carrière.",
+        trophies: "Eredivisie 2019 · Coupe des Pays-Bas 2019 · Ligue des champions UEFA 2021 · Supercoupe UEFA 2021 · Coupe du monde des clubs FIFA 2021.",
+        role: "Milieu offensif · international marocain",
+        clubLabel: "Ajax · Chelsea",
+        trophyHighlight: "Eredivisie 2019 · Ligue des champions 2021",
+        plaqueText: "5 TITRES*",
+        photoUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e1/Hakim_Ziyech_2021.jpg",
+        photoAuthor: "Kirill Venediktov",
+        photoLicense: "CC BY-SA 3.0",
+        photoLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        photoPage: "https://commons.wikimedia.org/wiki/File:Hakim_Ziyech_2021.jpg",
+        corridor: 4,
+        color: "#cf6655",
+        portraitStyle: 2
+      },
+      {
+        kind: "player",
+        year: "Légende · Séville",
+        title: "Yassine Bounou",
+        body: "Gardien décisif avec le Maroc au Mondial 2022, Yassine Bounou, dit Bono, s’est également illustré avec le Séville FC en remportant à deux reprises la Ligue Europa.",
+        fact: "2 trophées de Ligue Europa avec Séville : 2020 et 2023.",
+        trophyCount: 2,
+        trophyScope: "Compétition comptée : Ligue Europa UEFA avec Séville.",
+        trophies: "Ligue Europa UEFA 2020 · Ligue Europa UEFA 2023.",
+        role: "Gardien · international marocain",
+        clubLabel: "Séville FC · Maroc",
+        trophyHighlight: "Ligue Europa 2020 et 2023",
+        plaqueText: "2 LIGUES EUROPA",
+        photoUrl: "https://upload.wikimedia.org/wikipedia/commons/1/11/Bounou.jpg",
+        photoAuthor: "Nawfel Ajari",
+        photoLicense: "CC BY-SA 4.0",
+        photoLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        photoPage: "https://commons.wikimedia.org/wiki/File:Bounou.jpg",
+        corridor: 4,
+        color: "#d7b76b",
+        portraitStyle: 3
+      }
+    ];
+
+    const corridors = [
+      { title: "Couloir des origines", subtitle: "Les premiers pas du football marocain.", stories: [0, 1], tone: 0x78623c },
+      { title: "Couloir de la gloire africaine", subtitle: "Les Lions de l’Atlas au sommet du continent.", stories: [2, 3], tone: 0x38694e },
+      { title: "Couloir de la scène mondiale", subtitle: "Une épopée qui a inspiré le monde entier.", stories: [4], tone: 0x713b33 },
+      { title: "Couloir des Lionnes", subtitle: "Le football féminin marocain écrit son histoire.", stories: [5, 6], tone: 0x465f49 },
+      { title: "Couloir des légendes", subtitle: "Portraits et palmarès de grands joueurs marocains.", stories: [7, 8, 9, 10], tone: 0x78623c }
+    ];
+
+    const canvas = document.getElementById("museumCanvas");
+    const museumError = document.getElementById("museumError");
+    const museumCaption = document.getElementById("museumCaption");
+    const museumHelp = document.querySelector(".museum-help");
+    const corridorButtons = Array.from(document.querySelectorAll(".corridor-tab"));
+    const storyDialog = document.getElementById("storyDialog");
+    const pressedKeys = new Set();
+    const posterMeshes = [];
+    let renderer;
+    let scene;
+    let camera;
+    let corridorGroup;
+    let yaw = 0;
+    let pitch = 0;
+    let pointer = null;
+    let previousFrame = 0;
+
+    function showMuseumError(message) {
+      museumError.textContent = message;
+      museumError.style.display = "block";
+    }
+
+    function makePlayerTexture(player) {
+      const art = document.createElement("canvas");
+      art.width = 768;
+      art.height = 512;
+      const context = art.getContext("2d");
+      const gradient = context.createLinearGradient(0, 0, 768, 512);
+      gradient.addColorStop(0, "#26382f");
+      gradient.addColorStop(1, "#101915");
+      context.fillStyle = gradient;
+      context.fillRect(0, 0, art.width, art.height);
+      context.strokeStyle = player.color;
+      context.lineWidth = 3;
+      context.strokeRect(22, 22, 724, 468);
+      context.globalAlpha = 0.18;
+      context.beginPath();
+      context.arc(235, 244, 194, 0, Math.PI * 2);
+      context.stroke();
+      context.globalAlpha = 1;
+
+      const jerseyColors = ["#b93832", "#276747", "#6f3531", "#246244"];
+      const skinTones = ["#a96949", "#91583f", "#a8684e", "#8d543e"];
+      const style = player.portraitStyle;
+      context.fillStyle = "rgba(0,0,0,.32)";
+      context.beginPath();
+      context.ellipse(235, 448, 160, 23, 0, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = jerseyColors[style];
+      context.beginPath();
+      context.moveTo(95, 445);
+      context.lineTo(115, 370);
+      context.quadraticCurveTo(145, 330, 194, 322);
+      context.lineTo(235, 358);
+      context.lineTo(276, 322);
+      context.quadraticCurveTo(325, 330, 355, 370);
+      context.lineTo(375, 445);
+      context.closePath();
+      context.fill();
+      context.fillStyle = "#d7b76b";
+      context.beginPath();
+      context.moveTo(195, 326);
+      context.lineTo(235, 363);
+      context.lineTo(275, 326);
+      context.lineTo(264, 314);
+      context.lineTo(235, 339);
+      context.lineTo(206, 314);
+      context.closePath();
+      context.fill();
+      context.fillStyle = skinTones[style];
+      context.fillRect(213, 280, 44, 58);
+      context.beginPath();
+      context.ellipse(235, 223, 73, 91, 0, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = "#1a1714";
+      context.beginPath();
+      context.ellipse(235, style === 0 ? 151 : 158, 76, style === 0 ? 28 : 38, 0, Math.PI, Math.PI * 2);
+      context.fill();
+      if (style === 1 || style === 3) {
+        context.fillStyle = "#31221b";
+        context.beginPath();
+        context.moveTo(177, 253);
+        context.quadraticCurveTo(235, 291, 293, 253);
+        context.quadraticCurveTo(279, 322, 235, 314);
+        context.quadraticCurveTo(191, 322, 177, 253);
+        context.fill();
+      }
+      context.fillStyle = "#1c1917";
+      context.beginPath();
+      context.ellipse(210, 221, 5, 3, 0, 0, Math.PI * 2);
+      context.ellipse(260, 221, 5, 3, 0, 0, Math.PI * 2);
+      context.fill();
+      context.strokeStyle = "rgba(49,30,25,.75)";
+      context.lineWidth = 3;
+      context.beginPath();
+      context.moveTo(235, 226);
+      context.lineTo(229, 248);
+      context.lineTo(239, 251);
+      context.stroke();
+      context.beginPath();
+      context.arc(235, 264, 14, 0.15, Math.PI - 0.15);
+      context.stroke();
+      context.fillStyle = "#d7b76b";
+      context.font = "600 16px Arial";
+      context.textAlign = "center";
+      context.fillText("LÉGENDES DU FOOTBALL MAROCAIN", 384, 70);
+
+      context.textAlign = "left";
+      context.fillStyle = "#f3eddf";
+      context.font = "38px Georgia";
+      const nameWords = player.title.split(" ");
+      let nameLine = "";
+      let nameY = 185;
+      for (const word of nameWords) {
+        const testLine = nameLine ? `${nameLine} ${word}` : word;
+        if (context.measureText(testLine).width > 390 && nameLine) {
+          context.fillText(nameLine, 410, nameY);
+          nameLine = word;
+          nameY += 44;
+        } else {
+          nameLine = testLine;
+        }
+      }
+      if (nameLine) context.fillText(nameLine, 410, nameY);
+      context.fillStyle = player.color;
+      context.font = "600 15px Arial";
+      context.fillText(player.role.toUpperCase(), 412, nameY + 36);
+      context.fillStyle = "rgba(243,237,223,.74)";
+      context.font = "17px Arial";
+      context.fillText(player.clubLabel, 412, nameY + 62, 310);
+
+      context.fillStyle = "rgba(215,183,107,.13)";
+      context.beginPath();
+      context.arc(584, 335, 69, 0, Math.PI * 2);
+      context.fill();
+      context.strokeStyle = player.color;
+      context.lineWidth = 2;
+      context.beginPath();
+      context.arc(584, 335, 69, 0, Math.PI * 2);
+      context.stroke();
+      context.textAlign = "center";
+      context.fillStyle = "#f3eddf";
+      context.font = "bold 54px Georgia";
+      context.fillText(String(player.trophyCount), 584, 342);
+      context.fillStyle = player.color;
+      context.font = "600 14px Arial";
+      context.fillText("TROPHÉES LISTÉS", 584, 425);
+      context.textAlign = "left";
+      context.fillStyle = "#d7b76b";
+      context.font = "600 13px Arial";
+      context.fillText(player.trophyHighlight, 410, 464, 320);
+
+      const texture = new THREE.CanvasTexture(art);
+      texture.encoding = THREE.sRGBEncoding;
+      const photo = new Image();
+      photo.crossOrigin = "anonymous";
+      photo.onload = () => {
+        const photoX = 70;
+        const photoY = 92;
+        const photoWidth = 330;
+        const photoHeight = 370;
+        const scale = Math.min(photoWidth / photo.naturalWidth, photoHeight / photo.naturalHeight);
+        const width = photo.naturalWidth * scale;
+        const height = photo.naturalHeight * scale;
+        context.fillStyle = "#0b120e";
+        context.fillRect(photoX, photoY, photoWidth, photoHeight);
+        context.drawImage(
+          photo,
+          photoX + (photoWidth - width) / 2,
+          photoY + (photoHeight - height) / 2,
+          width,
+          height
+        );
+        context.strokeStyle = player.color;
+        context.lineWidth = 3;
+        context.strokeRect(photoX, photoY, photoWidth, photoHeight);
+        texture.needsUpdate = true;
+      };
+      photo.onerror = () => {
+        const message = `La photo de ${player.title} n’a pas pu être chargée depuis Wikimedia Commons.`;
+        showMuseumError(message);
+        console.error(message);
+      };
+      photo.src = player.photoUrl;
+      return texture;
+    }
+
+    function makePosterTexture(story) {
+      if (story.kind === "player") return makePlayerTexture(story);
+      const art = document.createElement("canvas");
+      art.width = 768;
+      art.height = 512;
+      const context = art.getContext("2d");
+      const gradient = context.createLinearGradient(0, 0, 768, 512);
+      gradient.addColorStop(0, story.corridor === 2 ? "#402522" : "#26382f");
+      gradient.addColorStop(1, "#101915");
+      context.fillStyle = gradient;
+      context.fillRect(0, 0, art.width, art.height);
+      context.strokeStyle = story.color;
+      context.globalAlpha = 0.6;
+      context.lineWidth = 2;
+      context.strokeRect(22, 22, 724, 468);
+      context.beginPath();
+      context.arc(384, 206, 132, 0, Math.PI * 2);
+      context.stroke();
+      context.globalAlpha = 0.12;
+      context.lineWidth = 1;
+      context.beginPath();
+      context.arc(384, 206, 166, 0, Math.PI * 2);
+      context.stroke();
+      context.globalAlpha = 1;
+
+      context.fillStyle = "rgba(7,14,11,.4)";
+      context.fillRect(48, 105, 672, 205);
+      context.strokeStyle = "rgba(243,237,223,.2)";
+      context.lineWidth = 2;
+      for (let row = 0; row < 4; row++) {
+        context.beginPath();
+        context.moveTo(52, 151 + row * 37);
+        context.lineTo(716, 151 + row * 37);
+        context.stroke();
+      }
+
+      let seed = story.title.length + story.corridor * 19;
+      const random = () => {
+        seed = (seed * 9301 + 49297) % 233280;
+        return seed / 233280;
+      };
+      for (let i = 0; i < 48; i++) {
+        const x = 58 + i * 13.8;
+        const baseY = 280 + random() * 27;
+        const radius = 4 + random() * 3;
+        context.strokeStyle = i % 2 ? story.color : "#d94d3f";
+        context.fillStyle = i % 3 ? "#17231e" : "#34463a";
+        context.lineWidth = 3;
+        context.beginPath();
+        context.moveTo(x - 5, baseY + 13);
+        context.lineTo(x - 10 - random() * 7, baseY - 5);
+        context.moveTo(x + 5, baseY + 13);
+        context.lineTo(x + 10 + random() * 7, baseY - 5);
+        context.stroke();
+        context.beginPath();
+        context.arc(x, baseY - radius, radius, 0, Math.PI * 2);
+        context.fill();
+        context.fillRect(x - 6, baseY, 12, 21);
+      }
+
+      const drawFlag = (x, y, scale) => {
+        context.strokeStyle = "#d9c99d";
+        context.lineWidth = 3 * scale;
+        context.beginPath();
+        context.moveTo(x, y);
+        context.lineTo(x, y + 97 * scale);
+        context.stroke();
+        context.fillStyle = "#c63d37";
+        context.fillRect(x, y, 80 * scale, 48 * scale);
+        context.strokeStyle = "#1f754b";
+        context.lineWidth = 2 * scale;
+        context.beginPath();
+        for (let point = 0; point < 10; point++) {
+          const radius = point % 2 ? 8 * scale : 19 * scale;
+          const angle = -Math.PI / 2 + point * Math.PI / 5;
+          const px = x + 40 * scale + Math.cos(angle) * radius;
+          const py = y + 24 * scale + Math.sin(angle) * radius;
+          if (point === 0) context.moveTo(px, py);
+          else context.lineTo(px, py);
+        }
+        context.closePath();
+        context.stroke();
+      };
+      drawFlag(88, 147, 0.8);
+      drawFlag(616, 139, 0.8);
+
+      context.fillStyle = story.color;
+      context.font = "600 24px Arial";
+      context.textAlign = "center";
+      context.fillText(story.year.toUpperCase(), 384, 78);
+      context.fillStyle = "rgba(243,237,223,.76)";
+      context.font = "600 14px Arial";
+      context.fillText("LA FERVEUR DES SUPPORTERS", 384, 111);
+      context.fillStyle = story.color;
+      context.fillRect(88, 337, 592, 44);
+      context.fillStyle = "#101915";
+      context.font = "bold 27px Arial";
+      context.fillText(story.slogan, 384, 367);
+
+      context.textAlign = "left";
+      context.fillStyle = "#f3eddf";
+      context.font = "36px Georgia";
+      const words = story.title.split(" ");
+      let line = "";
+      let y = 428;
+      for (const word of words) {
+        const testLine = line ? `${line} ${word}` : word;
+        if (context.measureText(testLine).width > 650 && line) {
+          context.fillText(line, 54, y);
+          line = word;
+          y += 40;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) context.fillText(line, 54, y);
+      const texture = new THREE.CanvasTexture(art);
+      texture.encoding = THREE.sRGBEncoding;
+      return texture;
+    }
+
+    function makeSloganTexture(story) {
+      const art = document.createElement("canvas");
+      art.width = 512;
+      art.height = 96;
+      const context = art.getContext("2d");
+      context.fillStyle = "#14201b";
+      context.fillRect(0, 0, art.width, art.height);
+      context.strokeStyle = story.color;
+      context.lineWidth = 4;
+      context.strokeRect(5, 5, 502, 86);
+      context.fillStyle = story.color;
+      context.font = "bold 34px Arial";
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.fillText(story.plaqueText || story.slogan, 256, 49, 470);
+      const texture = new THREE.CanvasTexture(art);
+      texture.encoding = THREE.sRGBEncoding;
+      return texture;
+    }
+
+    function addBox(parent, width, height, depth, x, y, z, material) {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), material);
+      mesh.position.set(x, y, z);
+      parent.add(mesh);
+      return mesh;
+    }
+
+    function makeFloorTexture() {
+      const art = document.createElement("canvas");
+      art.width = 256;
+      art.height = 256;
+      const context = art.getContext("2d");
+      context.fillStyle = "#252e28";
+      context.fillRect(0, 0, art.width, art.height);
+      context.strokeStyle = "rgba(215,183,107,.13)";
+      context.lineWidth = 2;
+      for (let position = 0; position <= 256; position += 64) {
+        context.beginPath();
+        context.moveTo(position, 0);
+        context.lineTo(position, 256);
+        context.stroke();
+        context.beginPath();
+        context.moveTo(0, position);
+        context.lineTo(256, position);
+        context.stroke();
+      }
+      const texture = new THREE.CanvasTexture(art);
+      texture.wrapS = THREE.RepeatWrapping;
+      texture.wrapT = THREE.RepeatWrapping;
+      texture.repeat.set(3, 10);
+      texture.encoding = THREE.sRGBEncoding;
+      return texture;
+    }
+
+    function addPoster(index, position, side) {
+      const story = stories[index];
+      const frameMaterial = new THREE.MeshStandardMaterial({ color: story.color, metalness: 0.45, roughness: 0.35 });
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(3.25, 2.45, 0.13), frameMaterial);
+      frame.position.set(side * 4.98, 2.55, position);
+      frame.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+      corridorGroup.add(frame);
+
+      const posterMaterial = new THREE.MeshBasicMaterial({ map: makePosterTexture(story), side: THREE.DoubleSide });
+      const poster = new THREE.Mesh(new THREE.PlaneGeometry(2.95, 2.12), posterMaterial);
+      poster.position.set(side * 4.88, 2.55, position);
+      poster.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+      poster.userData.storyIndex = index;
+      corridorGroup.add(poster);
+      posterMeshes.push(poster);
+
+      const plaque = new THREE.Mesh(
+        new THREE.BoxGeometry(1.65, 0.32, 0.08),
+        new THREE.MeshStandardMaterial({ color: 0x17221c, metalness: 0.2, roughness: 0.7 })
+      );
+      plaque.position.set(side * 4.88, 1.13, position);
+      plaque.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+      corridorGroup.add(plaque);
+
+      const sloganMaterial = new THREE.MeshBasicMaterial({ map: makeSloganTexture(story), side: THREE.DoubleSide });
+      const slogan = new THREE.Mesh(new THREE.PlaneGeometry(1.48, 0.23), sloganMaterial);
+      slogan.position.set(side * 4.82, 1.13, position);
+      slogan.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+      corridorGroup.add(slogan);
+    }
+
+    function buildCorridor(index) {
+      corridorGroup.traverse(object => {
+        if (object.geometry) object.geometry.dispose();
+        if (object.material) {
+          const materials = Array.isArray(object.material) ? object.material : [object.material];
+          materials.forEach(material => {
+            if (material.map) material.map.dispose();
+            material.dispose();
+          });
+        }
+      });
+      corridorGroup.clear();
+      posterMeshes.length = 0;
+
+      const corridor = corridors[index];
+      const wallMaterial = new THREE.MeshStandardMaterial({ color: 0x1b2822, roughness: 0.92 });
+      const floorMaterial = new THREE.MeshStandardMaterial({ map: makeFloorTexture(), roughness: 0.74 });
+      const ceilingMaterial = new THREE.MeshStandardMaterial({ color: 0x18211d, roughness: 0.95 });
+      const trimMaterial = new THREE.MeshStandardMaterial({ color: corridor.tone, metalness: 0.55, roughness: 0.35 });
+      addBox(corridorGroup, 10.4, 0.25, 58, 0, -0.15, -23, floorMaterial);
+      addBox(corridorGroup, 0.24, 4.6, 58, -5.15, 2.15, -23, wallMaterial);
+      addBox(corridorGroup, 0.24, 4.6, 58, 5.15, 2.15, -23, wallMaterial);
+      addBox(corridorGroup, 10.3, 0.24, 58, 0, 4.45, -23, ceilingMaterial);
+      addBox(corridorGroup, 10.4, 4.6, 0.3, 0, 2.15, -52, wallMaterial);
+
+      for (let z = 2; z >= -48; z -= 7) {
+        addBox(corridorGroup, 0.2, 4.25, 0.22, -4.7, 2.1, z, trimMaterial);
+        addBox(corridorGroup, 0.2, 4.25, 0.22, 4.7, 2.1, z, trimMaterial);
+        addBox(corridorGroup, 9.5, 0.18, 0.22, 0, 4.15, z, trimMaterial);
+        const lamp = new THREE.Mesh(
+          new THREE.BoxGeometry(1.35, 0.06, 0.32),
+          new THREE.MeshBasicMaterial({ color: 0xf0d99b })
+        );
+        lamp.position.set(0, 4.02, z - 0.25);
+        corridorGroup.add(lamp);
+        const light = new THREE.PointLight(0xffdca0, 0.65, 10);
+        light.position.set(0, 3.75, z - 0.5);
+        corridorGroup.add(light);
+      }
+
+      corridor.stories.forEach((storyIndex, posterIndex) => {
+        const side = posterIndex % 2 === 0 ? -1 : 1;
+        addPoster(storyIndex, -9 - posterIndex * 11, side);
+      });
+
+      camera.position.set(0, 1.7, 7);
+      yaw = 0;
+      pitch = 0;
+      camera.rotation.set(pitch, yaw, 0, "YXZ");
+      corridorButtons.forEach((button, buttonIndex) => {
+        button.setAttribute("aria-pressed", String(buttonIndex === index));
+      });
+      museumCaption.innerHTML = `<strong>${corridor.title}</strong><span>${corridor.subtitle}</span>`;
+    }
+
+    function openStory(index) {
+      const story = stories[index];
+      document.getElementById("dialogYear").textContent = story.year;
+      document.getElementById("dialogTitle").textContent = story.title;
+      document.getElementById("dialogBody").textContent = story.body;
+      document.getElementById("dialogFact").textContent = story.kind === "player"
+        ? `${story.fact} ${story.trophies} ${story.trophyScope}`
+        : story.fact;
+      const photoCredit = document.getElementById("photoCredit");
+      photoCredit.replaceChildren();
+      photoCredit.hidden = !story.photoAuthor;
+      if (story.photoAuthor) {
+        photoCredit.append(document.createTextNode(`Photo : ${story.photoAuthor} · `));
+        const sourceLink = document.createElement("a");
+        sourceLink.href = story.photoPage;
+        sourceLink.target = "_blank";
+        sourceLink.rel = "noopener noreferrer";
+        sourceLink.textContent = "source et détails";
+        photoCredit.append(sourceLink, document.createTextNode(" · "));
+        const licenseLink = document.createElement("a");
+        licenseLink.href = story.photoLicenseUrl;
+        licenseLink.target = "_blank";
+        licenseLink.rel = "license noopener noreferrer";
+        licenseLink.textContent = story.photoLicense;
+        photoCredit.append(licenseLink);
+      }
+      storyDialog.showModal();
+    }
+
+    function resizeMuseum() {
+      museumHelp.textContent = window.matchMedia("(max-width: 700px)").matches
+        ? "TOUCHEZ UN TABLEAU · GLISSEZ POUR REGARDER"
+        : "CLIQUEZ SUR UN TABLEAU · GLISSEZ POUR REGARDER · WASD POUR AVANCER";
+      if (!renderer || !camera) return;
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (!width || !height) return;
+      renderer.setSize(width, height, false);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+    }
+
+    function animate(time) {
+      requestAnimationFrame(animate);
+      if (!renderer || !scene || !camera) return;
+      const delta = Math.min((time - previousFrame) / 1000, 0.05);
+      previousFrame = time;
+      const speed = 3.2 * delta;
+      const forward = pressedKeys.has("w") || pressedKeys.has("arrowup");
+      const backward = pressedKeys.has("s") || pressedKeys.has("arrowdown");
+      const left = pressedKeys.has("a");
+      const right = pressedKeys.has("d");
+      if (forward || backward) {
+        const direction = forward ? 1 : -1;
+        camera.position.x -= Math.sin(yaw) * speed * direction;
+        camera.position.z -= Math.cos(yaw) * speed * direction;
+      }
+      if (left || right) {
+        const direction = right ? 1 : -1;
+        camera.position.x += Math.cos(yaw) * speed * direction;
+        camera.position.z -= Math.sin(yaw) * speed * direction;
+      }
+      camera.position.x = THREE.MathUtils.clamp(camera.position.x, -3.4, 3.4);
+      camera.position.z = THREE.MathUtils.clamp(camera.position.z, -50, 7);
+      camera.rotation.set(pitch, yaw, 0, "YXZ");
+      renderer.render(scene, camera);
+    }
+
+    try {
+      if (!window.THREE) throw new Error("Three.js n’a pas pu être chargé. Vérifiez votre connexion Internet puis rechargez la page.");
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x101915);
+      scene.fog = new THREE.Fog(0x101915, 14, 43);
+      camera = new THREE.PerspectiveCamera(72, 1, 0.1, 80);
+      scene.add(new THREE.HemisphereLight(0x758277, 0x100f0d, 0.62));
+      const ambient = new THREE.AmbientLight(0xffffff, 0.16);
+      scene.add(ambient);
+      corridorGroup = new THREE.Group();
+      scene.add(corridorGroup);
+      buildCorridor(0);
+      resizeMuseum();
+      window.addEventListener("resize", resizeMuseum);
+      requestAnimationFrame(animate);
+      document.querySelectorAll(".corridor-tab").forEach(button => {
+        button.addEventListener("click", () => buildCorridor(Number(button.dataset.corridor)));
+      });
+    } catch (error) {
+      showMuseumError(error.message || "Impossible d’initialiser le musée 3D.");
+      console.error("Erreur d’initialisation du musée 3D :", error);
+    }
+
+    function move(distance) {
+      if (!camera) return;
+      camera.position.x -= Math.sin(yaw) * distance;
+      camera.position.z -= Math.cos(yaw) * distance;
+      camera.position.x = THREE.MathUtils.clamp(camera.position.x, -3.4, 3.4);
+      camera.position.z = THREE.MathUtils.clamp(camera.position.z, -50, 7);
+    }
+
+    function turn(direction) {
+      yaw += direction * 0.24;
+    }
+
+    document.getElementById("walkForward").addEventListener("click", () => move(1.5));
+    document.getElementById("walkBack").addEventListener("click", () => move(-1.5));
+    document.getElementById("turnLeft").addEventListener("click", () => { if (camera) turn(1); });
+    document.getElementById("turnRight").addEventListener("click", () => { if (camera) turn(-1); });
+
+    canvas.addEventListener("pointerdown", event => {
+      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+      canvas.setPointerCapture(event.pointerId);
+    });
+    canvas.addEventListener("pointermove", event => {
+      if (!pointer || pointer.id !== event.pointerId || !window.THREE) return;
+      const dx = event.clientX - pointer.x;
+      const dy = event.clientY - pointer.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) pointer.moved = true;
+      if (pointer.moved) {
+        yaw -= dx * 0.004;
+        pitch = THREE.MathUtils.clamp(pitch - dy * 0.003, -0.6, 0.6);
+      }
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+    });
+    canvas.addEventListener("pointerup", event => {
+      if (!pointer || pointer.id !== event.pointerId) return;
+      if (!pointer.moved && renderer && camera) {
+        const bounds = canvas.getBoundingClientRect();
+        const pointerPosition = new THREE.Vector2(
+          ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
+          -((event.clientY - bounds.top) / bounds.height) * 2 + 1
+        );
+        const raycaster = new THREE.Raycaster();
+        raycaster.setFromCamera(pointerPosition, camera);
+        const hit = raycaster.intersectObjects(posterMeshes, false)[0];
+        if (hit) openStory(hit.object.userData.storyIndex);
+      }
+      pointer = null;
+    });
+    canvas.addEventListener("pointercancel", () => { pointer = null; });
+
+    document.addEventListener("keydown", event => {
+      if (storyDialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
+      const key = event.key.toLowerCase();
+      if (["w", "a", "s", "d", "arrowup", "arrowdown"].includes(key)) {
+        pressedKeys.add(key);
+        event.preventDefault();
+      }
+      if (key === "arrowleft") turn(1);
+      if (key === "arrowright") turn(-1);
+    });
+    document.addEventListener("keyup", event => pressedKeys.delete(event.key.toLowerCase()));
+    window.addEventListener("blur", () => pressedKeys.clear());
+    document.getElementById("closeDialog").addEventListener("click", () => storyDialog.close());
+    document.querySelectorAll("[data-story]").forEach(button => {
+      button.addEventListener("click", () => openStory(Number(button.dataset.story)));
+    });
+    storyDialog.addEventListener("click", event => {
+      if (event.target === storyDialog) storyDialog.close();
+    });
+  </script>
+</body>
+</html>

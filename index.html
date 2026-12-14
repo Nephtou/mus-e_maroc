@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f0">
+  <meta name="description" content="Découvrez le Maroc autrement : une histoire millénaire, des arts vivants et des lieux inoubliables à explorer pendant la Coupe du monde 2030.">
+  <title>Maroc, terre de rencontres — Carnet de voyage 2030</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <style>
+    :root {
+      --paper: #f8f6f0;
+      --ink: #1d2922;
+      --muted: #72766d;
+      --green: #164b38;
+      --green-dark: #10392c;
+      --rust: #b94d35;
+      --gold: #d3aa67;
+      --line: rgba(29, 41, 34, .13);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+      --page-width: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 94px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.modal-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+    .wrap { width: min(var(--page-width), calc(100% - 72px)); margin-inline: auto; }
+
+    .site-header {
+      position: absolute;
+      z-index: 5;
+      inset: 0 0 auto;
+      color: #fff;
+    }
+    .nav-bar {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.25);
+    }
+    .brand { display: inline-flex; gap: 12px; align-items: center; }
+    .brand-mark {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 50%;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 19px;
+    }
+    .brand-name { font-family: var(--serif); font-size: 18px; letter-spacing: .01em; }
+    .brand-name span { display: block; margin-top: 2px; font-family: var(--sans); font-size: 9px; letter-spacing: .22em; text-transform: uppercase; opacity: .76; }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a { font-size: 12px; font-weight: 500; color: rgba(255,255,255,.91); transition: color .2s ease; }
+    .nav-links a:hover { color: #e8c78f; }
+    .nav-cta {
+      padding: 11px 17px;
+      border: 1px solid rgba(255,255,255,.67);
+      border-radius: 2px;
+      font-size: 11px !important;
+      letter-spacing: .04em;
+    }
+    .menu-toggle {
+      display: none;
+      padding: 10px 0 10px 10px;
+      border: 0;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 730px;
+      height: min(810px, 94svh);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      color: #fff;
+      background: #394334;
+    }
+    .hero::before, .hero::after { position: absolute; inset: 0; content: ""; }
+    .hero::before {
+      background: url("https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=2200&q=85") center 48% / cover no-repeat;
+      transform: scale(1.015);
+    }
+    .hero::after {
+      background: linear-gradient(90deg, rgba(14,29,25,.79) 0%, rgba(19,31,25,.56) 44%, rgba(19,31,25,.12) 100%),
+        linear-gradient(0deg, rgba(18,30,24,.46) 0%, transparent 30%);
+    }
+    .hero-content { position: relative; z-index: 1; padding-top: 74px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .21em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 27px; height: 1px; background: var(--gold); content: ""; }
+    .hero h1 {
+      max-width: 770px;
+      margin: 26px 0 20px;
+      font-family: var(--serif);
+      font-size: clamp(58px, 8vw, 104px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+    .hero h1 em { color: #e5c28a; font-weight: 400; }
+    .hero-intro { max-width: 445px; margin: 0; color: rgba(255,255,255,.85); font-size: 15px; line-height: 1.8; }
+    .hero-actions { display: flex; gap: 24px; align-items: center; margin-top: 34px; }
+    .button-primary {
+      min-height: 49px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 0 20px;
+      border: 1px solid #e8c891;
+      border-radius: 2px;
+      background: #e8c891;
+      color: #20362a;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .button-primary:hover { transform: translateY(-2px); background: transparent; color: white; }
+    .text-link { font-size: 12px; color: rgba(255,255,255,.91); }
+    .text-link span { display: inline-block; margin-left: 8px; color: var(--gold); transition: transform .2s ease; }
+    .text-link:hover span { transform: translateX(4px); }
+    .hero-note {
+      position: absolute;
+      right: max(36px, calc((100vw - var(--page-width)) / 2));
+      bottom: 69px;
+      z-index: 1;
+      padding: 14px 0 14px 18px;
+      border-left: 1px solid rgba(232,200,145,.8);
+      font-size: 10px;
+      letter-spacing: .1em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+    .hero-note strong { display: block; font-family: var(--serif); font-size: 17px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+    .hero-index { position: absolute; right: 37px; bottom: 72px; z-index: 1; color: rgba(255,255,255,.7); font-size: 10px; letter-spacing: .16em; }
+
+    .intro-section { padding: 112px 0 100px; }
+    .intro-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 11%; align-items: start; }
+    .section-label { margin: 0 0 18px; color: var(--rust); font-size: 10px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    .intro-heading, .section-heading {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(39px, 5vw, 60px);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+    }
+    .intro-heading em { color: var(--green); font-weight: 400; }
+    .intro-copy { max-width: 504px; padding-top: 32px; color: var(--muted); font-size: 14px; line-height: 1.95; }
+    .intro-copy p { margin: 0 0 19px; }
+    .inline-link { display: inline-flex; gap: 9px; align-items: center; color: var(--green); font-size: 11px; font-weight: 700; }
+    .inline-link span { color: var(--rust); transition: transform .2s ease; }
+    .inline-link:hover span { transform: translateX(4px); }
+    .intro-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; padding-top: 25px; border-top: 1px solid var(--line); }
+    .fact { display: flex; align-items: baseline; gap: 10px; }
+    .fact + .fact { padding-left: 24px; border-left: 1px solid var(--line); }
+    .fact strong { color: var(--green); font-family: var(--serif); font-size: 29px; font-weight: 400; }
+    .fact span { color: var(--muted); font-size: 10px; line-height: 1.5; }
+
+    .destinations { padding: 96px 0 103px; background: #eeece4; }
+    .section-top { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; }
+    .section-heading { max-width: 570px; font-size: clamp(40px, 5vw, 57px); }
+    .section-description { max-width: 390px; margin: 0 0 4px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 24px; }
+    .filter-button {
+      padding: 10px 14px;
+      border: 1px solid rgba(29,41,34,.19);
+      border-radius: 99px;
+      background: transparent;
+      color: #666b63;
+      cursor: pointer;
+      font-size: 10px;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .filter-button:hover, .filter-button[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: white; }
+    .destination-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 17px; }
+    .destination-card {
+      position: relative;
+      min-height: 375px;
+      grid-column: span 4;
+      overflow: hidden;
+      background: #6b695e;
+      color: white;
+      isolation: isolate;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .destination-card:nth-child(2), .destination-card:nth-child(5) { margin-top: 30px; }
+    .destination-card[hidden] { display: none; }
+    .destination-image {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-position: center;
+      background-size: cover;
+      transition: transform .6s cubic-bezier(.2,.7,.2,1);
+    }
+    .destination-card:hover .destination-image { transform: scale(1.055); }
+    .destination-card::after { position: absolute; inset: 32% 0 0; z-index: -1; background: linear-gradient(0deg, rgba(19,28,23,.88), transparent); content: ""; }
+    .image-marrakech { background-image: url("https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=900&q=80"); }
+    .image-fes { background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Bab_Bou_Jeloud_Frame_Minaret_Fes_Nov25_A7CR_09127-8_HDR3.jpg/960px-Bab_Bou_Jeloud_Frame_Minaret_Fes_Nov25_A7CR_09127-8_HDR3.jpg"); }
+    .image-desert { background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Merzouga_Dunes_2011.jpg/960px-Merzouga_Dunes_2011.jpg"); }
+    .image-chefchaouen { background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Chefchaouen-the-blue-city-of-morocco-with-palm-trees-and-the-mountain-view-in-the-backrgound.jpg/960px-Chefchaouen-the-blue-city-of-morocco-with-palm-trees-and-the-mountain-view-in-the-backrgound.jpg"); }
+    .image-architecture { background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Ksar_A%C3%AFt_Benhaddou%2C_Marocco_%28%D8%A3%D9%8A%D8%AA_%D8%A8%D9%86_%D8%AD%D8%AF%D9%88%D8%8C_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%2C_%E2%B4%B0%E2%B5%A2%E2%B5%9C_%E2%B5%83%E4%B4%B7%E4%B7%E2%B5%D4%93%29.jpg/960px-Ksar_A%C3%AFt_Benhaddou%2C_Marocco_%28%D8%A3%D9%8A%D8%AA_%D8%A8%D9%86_%D8%AD%D8%AF%D9%88%D8%8C_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%2C_%E2%B4%B0%E2%B5%A2%E2%B5%9C_%E2%B5%83%E2%B4%B0%E4%B4%B7%E4%B7%E2%B5%E2%B5%93%29.jpg"); }
+    .image-coast { background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/%22Ein_bemerkenswertes_historisches_Denkmal%22._16.jpg/960px-%22Ein_bemerkenswertes_historisches_Denkmal%22._16.jpg"); }
+    .image-rabat { background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Kasbah_des_Oudayas_RABAT_05.jpg/960px-Kasbah_des_Oudayas_RABAT_05.jpg"); }
+    .image-hassan { background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Hassan_Tower%2C_Rabat%2C_Marocco_%28%D8%B5%D9%88%D9%85%D8%B9%D8%A9_%D8%AD%D8%B3%D8%A7%D9%86_%29.jpg/960px-Hassan_Tower%2C_Rabat%2C_Marocco_%28%D8%B5%D9%88%D9%85%D8%B9%D8%A9_%D8%AD%D8%B3%D8%A7%D9%86_%29.jpg"); }
+    .image-casablanca { background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Sunshine_on_mosque_Hassan_II_in_Casablanca%2C_Morocco_-_Flickr_-_Milamber%27s_portfolio.jpg/960px-Sunshine_on_mosque_Hassan_II_in_Casablanca%2C_Morocco_-_Flickr_-_Milamber%27s_portfolio.jpg"); }
+    .destination-card .image-architecture { background-image: url("https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Ksar_A%C3%AFt_Benhaddou%2C_Marocco_%28%D8%A3%D9%8A%D8%AA_%D8%A8%D9%86_%D8%AD%D8%AF%D9%88%D8%8C_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%2C_%E2%B4%B0%E2%B5%A2%E2%B5%9C_%E2%B5%83%E2%B4%B0%E2%B4%B7%E2%B4%B7%E2%B5%93%29.jpg/960px-Ksar_A%C3%AFt_Benhaddou%2C_Marocco_%28%D8%A3%D9%8A%D8%AA_%D8%A8%D9%86_%D8%AD%D8%AF%D9%88%D8%8C_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%2C_%E2%B4%B0%E2%B5%A2%E2%B5%9C_%E2%B5%83%E2%B4%B0%E2%B4%B7%E2%B4%B7%E2%B5%93%29.jpg"); }
+    .card-number { position: absolute; top: 20px; left: 21px; color: rgba(255,255,255,.85); font-size: 10px; letter-spacing: .12em; }
+    .card-content { position: absolute; right: 22px; bottom: 22px; left: 22px; }
+    .card-type { margin-bottom: 9px; color: #e6c591; font-size: 9px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; }
+    .card-content h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 30px; font-weight: 400; }
+    .card-content p { max-width: 270px; margin: 0; color: rgba(255,255,255,.81); font-size: 11px; line-height: 1.7; }
+    .card-open {
+      position: absolute;
+      top: 17px;
+      right: 17px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.74);
+      border-radius: 50%;
+      background: rgba(20,31,26,.17);
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .card-open:hover { transform: rotate(45deg); background: var(--green); }
+    .destination-card { cursor: pointer; }
+    .destination-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .empty-state { display: none; grid-column: 1 / -1; padding: 54px 0; color: var(--muted); text-align: center; font-size: 13px; }
+
+    .heritage { padding: 105px 0; }
+    .heritage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10%; align-items: center; }
+    .heritage-photo { position: relative; min-height: 485px; }
+    .heritage-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .photo-caption {
+      position: absolute;
+      right: -24px;
+      bottom: 26px;
+      width: min(260px, 75%);
+      padding: 20px 21px;
+      background: var(--paper);
+      box-shadow: 0 10px 36px rgba(29,41,34,.1);
+    }
+    .photo-caption span { color: var(--rust); font-size: 9px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    .photo-caption p { margin: 8px 0 0; font-family: var(--serif); font-size: 17px; line-height: 1.4; }
+    .heritage-copy .section-heading { margin-bottom: 18px; }
+    .heritage-lede { max-width: 468px; margin: 0 0 29px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .timeline { border-top: 1px solid var(--line); }
+    .timeline-item { display: grid; grid-template-columns: 69px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .timeline-year { color: var(--rust); font-family: var(--serif); font-size: 17px; }
+    .timeline-item h3 { margin: 0 0 5px; font-size: 12px; font-weight: 700; }
+    .timeline-item p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .timeline-link:hover h3 { color: var(--green); }
+
+    .craft { padding: 85px 0 94px; background: var(--green-dark); color: white; }
+    .craft-header { display: flex; justify-content: space-between; gap: 26px; align-items: end; margin-bottom: 39px; }
+    .craft .section-label { color: #e1bb82; }
+    .craft .section-heading { max-width: 550px; }
+    .craft .section-description { color: rgba(255,255,255,.68); }
+    .craft-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.22); }
+    .craft-item { min-height: 204px; padding: 24px 23px 10px 0; }
+    .craft-item + .craft-item { padding-left: 23px; border-left: 1px solid rgba(255,255,255,.22); }
+    .craft-figure { margin: 0 0 15px; }
+    .craft-figure img { display: block; width: 100%; height: 136px; object-fit: cover; }
+    .craft-figure figcaption { margin-top: 6px; color: rgba(255,255,255,.6); font-size: 8px; line-height: 1.55; }
+    .craft-figure a { color: #e1bb82; text-underline-offset: 2px; }
+    .craft-icon { color: #e1bb82; font-family: var(--serif); font-size: 29px; }
+    .craft-item h3 { margin: 10px 0 9px; font-family: var(--serif); font-size: 19px; font-weight: 400; }
+    .craft-item p { max-width: 235px; margin: 0; color: rgba(255,255,255,.65); font-size: 10px; line-height: 1.8; }
+    .art-venue { display: grid; grid-template-columns: .8fr 1.2fr; gap: 34px; align-items: center; margin-top: 37px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,.22); }
+    .art-venue-visual { position: relative; min-height: 208px; display: grid; place-items: center; overflow: hidden; background: linear-gradient(135deg, #d6aa73, #a95037 53%, #254e45); }
+    .art-venue-visual::before, .art-venue-visual::after { position: absolute; content: ""; }
+    .art-venue-visual::before { width: 170px; height: 170px; border: 1px solid rgba(255,255,255,.68); border-radius: 50%; }
+    .art-venue-visual::after { width: 108px; height: 108px; border: 1px solid rgba(255,255,255,.66); transform: rotate(45deg); }
+    .art-venue-mark { position: relative; z-index: 1; color: #fff9ed; font-family: var(--serif); font-size: 47px; font-weight: 400; }
+    .art-venue-caption { position: absolute; right: 12px; bottom: 11px; color: rgba(255,255,255,.88); font-size: 8px; letter-spacing: .16em; }
+    .art-venue-copy .section-label { margin-bottom: 10px; }
+    .art-venue-copy h3 { margin: 0 0 11px; font-family: var(--serif); font-size: 33px; font-weight: 400; }
+    .art-venue-copy p { max-width: 475px; margin: 0; color: rgba(255,255,255,.7); font-size: 11px; line-height: 1.85; }
+    .art-venue-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+    .art-venue-tags span { padding: 7px 10px; border: 1px solid rgba(255,255,255,.26); color: rgba(255,255,255,.84); font-size: 9px; }
+
+    .closing { padding: 94px 0 100px; text-align: center; }
+    .closing .section-label { margin-bottom: 15px; }
+    .closing h2 { max-width: 710px; margin: 0 auto 15px; font-family: var(--serif); font-size: clamp(40px, 6vw, 68px); font-weight: 400; letter-spacing: -.045em; line-height: 1.08; }
+    .closing h2 em { color: var(--green); font-weight: 400; }
+    .closing p { max-width: 450px; margin: 0 auto 25px; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .closing .button-primary { border-color: var(--green); background: var(--green); color: white; }
+    .closing .button-primary:hover { background: transparent; color: var(--green); }
+    .site-footer { padding: 24px 0; background: #e9e6dd; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .footer-brand { font-family: var(--serif); font-size: 16px; }
+    .footer-copy, .footer-note { color: var(--muted); font-size: 9px; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(13,25,20,.73);
+      backdrop-filter: blur(5px);
+    }
+    .modal.is-open { display: flex; }
+    .modal-panel {
+      position: relative;
+      width: min(100%, 550px);
+      max-height: calc(100vh - 44px);
+      overflow-y: auto;
+      padding: 43px 43px 38px;
+      background: var(--paper);
+      animation: modal-in .22s ease-out both;
+    }
+    @keyframes modal-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .modal-close { position: absolute; top: 15px; right: 17px; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; font-size: 19px; }
+    .modal-panel .section-label { margin-bottom: 10px; }
+    .modal-panel h2 { margin: 0 0 15px; font-family: var(--serif); font-size: 42px; font-weight: 400; letter-spacing: -.035em; }
+    .modal-panel p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .modal-tip { margin-top: 23px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--green); font-size: 10px; line-height: 1.7; }
+    .modal-credit { margin: 12px 0 0; color: var(--muted); font-size: 9px; line-height: 1.7; }
+    .modal-credit a { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
+    .stay-section { margin-top: 21px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .stay-heading { margin: 0 0 5px; font-family: var(--serif); font-size: 23px; font-weight: 400; }
+    .stay-intro, .stay-attribution { color: var(--muted); font-size: 9px; line-height: 1.65; }
+    .stay-intro { margin: 0 0 13px !important; }
+    .stay-list { display: grid; gap: 9px; }
+    .stay-card { padding: 13px; border: 1px solid var(--line); background: rgba(255,255,255,.4); }
+    .stay-card h4 { margin: 0 0 5px; font-family: var(--serif); font-size: 16px; font-weight: 500; }
+    .stay-address { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .stay-contact { display: flex; flex-wrap: wrap; gap: 8px 13px; margin-top: 7px; font-size: 9px; }
+    .stay-contact a, .stay-attribution a { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
+    .stay-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 9px; }
+    .stay-actions a { padding: 7px 9px; border: 1px solid rgba(22,75,56,.3); color: var(--green); font-size: 9px; font-weight: 600; }
+    .stay-actions a:hover { background: var(--green); color: white; }
+    .stay-attribution { margin: 10px 0 0 !important; }
+
+    @media (max-width: 1100px) {
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 10px; }
+      .nav-cta { padding-inline: 10px; }
+    }
+
+    @media (max-width: 850px) {
+      .wrap { width: min(var(--page-width), calc(100% - 48px)); }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 9px; }
+      .hero { min-height: 690px; }
+      .hero-note { right: 24px; }
+      .hero-index { display: none; }
+      .intro-grid { gap: 6%; }
+      .intro-copy { padding-top: 12px; }
+      .destination-card { min-height: 335px; grid-column: span 6; }
+      .destination-card:nth-child(2), .destination-card:nth-child(5) { margin-top: 0; }
+      .heritage-grid { gap: 7%; }
+      .heritage-photo { min-height: 410px; }
+      .craft-grid { grid-template-columns: repeat(2, 1fr); }
+      .craft-item { min-height: 185px; }
+      .craft-item:nth-child(3) { padding-left: 0; border-left: 0; }
+      .craft-item:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.22); }
+      .art-venue { gap: 24px; }
+    }
+    @media (max-width: 620px) {
+      html { scroll-padding-top: 68px; }
+      .wrap { width: calc(100% - 40px); }
+      .nav-bar { min-height: 71px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .brand-name { font-size: 16px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; }
+      .menu-toggle svg { width: 19px; }
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 18px;
+        background: #19372c;
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.13); font-size: 12px; }
+      .nav-links .nav-cta { margin-top: 11px; padding-inline: 12px; border: 1px solid rgba(255,255,255,.38); text-align: center; }
+      .hero { height: 760px; min-height: 690px; max-height: 92svh; align-items: end; padding-bottom: 101px; }
+      .hero::before { background-position: 54% center; }
+      .hero::after { background: linear-gradient(0deg, rgba(14,29,25,.84), rgba(19,31,25,.45) 55%, rgba(19,31,25,.14)); }
+      .hero-content { padding-top: 60px; }
+      .hero h1 { max-width: 470px; margin-top: 21px; font-size: clamp(56px, 15vw, 78px); }
+      .hero-intro { max-width: 370px; font-size: 13px; }
+      .hero-actions { gap: 16px; align-items: flex-start; flex-direction: column; margin-top: 26px; }
+      .hero-note { right: 20px; bottom: 21px; left: 20px; padding-block: 4px; font-size: 8px; }
+      .hero-note strong { font-size: 15px; }
+      .intro-section, .heritage { padding: 76px 0; }
+      .intro-grid { grid-template-columns: 1fr; gap: 10px; }
+      .intro-heading, .section-heading { font-size: 44px; }
+      .intro-copy { padding-top: 9px; font-size: 12px; }
+      .intro-facts { gap: 11px; margin-top: 34px; padding-top: 18px; }
+      .fact { display: block; }
+      .fact + .fact { padding-left: 12px; }
+      .fact strong { display: block; margin-bottom: 3px; font-size: 25px; }
+      .fact span { font-size: 9px; }
+      .destinations { padding: 74px 0; }
+      .section-top, .craft-header { align-items: flex-start; flex-direction: column; gap: 14px; }
+      .section-heading { font-size: 43px; }
+      .section-description { font-size: 11px; }
+      .destination-grid { grid-template-columns: 1fr; gap: 13px; }
+      .destination-card { min-height: 380px; grid-column: auto; }
+      .filters { gap: 7px; }
+      .filter-button { padding: 9px 11px; font-size: 9px; }
+      .heritage-grid { grid-template-columns: 1fr; gap: 37px; }
+      .heritage-photo { min-height: 375px; margin-right: 13px; }
+      .photo-caption { right: -13px; bottom: 18px; }
+      .heritage-copy .section-heading { font-size: 43px; }
+      .craft { padding: 73px 0; }
+      .craft-grid { grid-template-columns: 1fr 1fr; }
+      .craft-item { min-height: 186px; padding: 20px 12px 15px 0; }
+      .craft-item + .craft-item { padding-left: 13px; }
+      .craft-item:nth-child(3) { padding-left: 0; }
+      .craft-item h3 { margin-top: 17px; font-size: 17px; }
+      .craft-item p { font-size: 9px; }
+      .art-venue { grid-template-columns: 1fr; gap: 21px; margin-top: 25px; padding-top: 24px; }
+      .art-venue-visual { min-height: 175px; }
+      .art-venue-copy h3 { font-size: 29px; }
+      .closing { padding: 76px 0; }
+      .closing h2 { font-size: 48px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+      .footer-note { line-height: 1.7; }
+      .modal-panel { padding: 40px 25px 28px; }
+      .modal-panel h2 { font-size: 35px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#accueil" aria-label="Maroc, terre de rencontres — accueil">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span class="brand-name">Maroc, terre de rencontres<span>Carnet de voyage · 2030</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Ouvrir le menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        Menu
+      </button>
+      <nav class="nav-links" id="navigation" aria-label="Navigation principale">
+        <a href="#escales">Les escales</a>
+        <a href="arts.html">Arts</a>
+        <a href="musique.html">Musique</a>
+        <a href="ecritures.html">Écritures</a>
+        <a href="#histoire">Patrimoine</a>
+        <a href="#histoire">Histoire</a>
+        <a href="musee.html">Musée</a>
+        <a class="nav-cta" href="#carnet">Préparer son voyage&nbsp; ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="wrap hero-content">
+        <span class="eyebrow">Un pays, mille mondes</span>
+        <h1 id="hero-title">Là où chaque<br>voyage <em>devient</em><br>une histoire.</h1>
+        <p class="hero-intro">Avant le coup d’envoi, laissez-vous guider par les histoires, les gestes et les paysages qui font l’âme du Maroc.</p>
+        <div class="hero-actions">
+          <a class="button-primary" href="#escales">Explorer le Maroc <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#histoire">Un patrimoine vivant <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-note"><strong>Bienvenue au Maroc</strong>Afrique · Méditerranée · Atlantique</div>
+    </section>
+
+    <section class="intro-section" aria-labelledby="intro-title">
+      <div class="wrap">
+        <div class="intro-grid">
+          <div>
+            <p class="section-label">Bien plus qu'une destination</p>
+            <h2 class="intro-heading" id="intro-title">Une terre de passages. <em>Et de rencontres.</em></h2>
+          </div>
+          <div class="intro-copy">
+            <p>Au Maroc, les chemins se croisent depuis des siècles. L’Atlantique rencontre le Sahara, les médinas racontent plusieurs langues, et chaque porte ouverte devient le début d’une conversation.</p>
+            <p>Que vous veniez pour le football ou pour le voyage, prenez le temps de voir ce qui se joue entre deux matchs : un pays généreux, vivant, et toujours prêt à surprendre.</p>
+            <a class="inline-link" href="#savoir-faire">Rencontrer le Maroc autrement <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="intro-facts" aria-label="Le Maroc en quelques repères">
+          <div class="fact"><strong>12</strong><span>régions aux mille<br>visages</span></div>
+          <div class="fact"><strong>2</strong><span>rivages, Atlantique<br>et Méditerranée</span></div>
+          <div class="fact"><strong>∞</strong><span>façons de dire<br>« bienvenue »</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="destinations" id="escales" aria-labelledby="destinations-title">
+      <div class="wrap">
+        <div class="section-top">
+          <div>
+            <p class="section-label">Des histoires à chaque détour</p>
+            <h2 class="section-heading" id="destinations-title">Quelle sera votre<br>première escale&nbsp;?</h2>
+          </div>
+          <p class="section-description">Derrière chaque ville, un rythme et une lumière. Choisissez une escale pour découvrir son histoire et des adresses où séjourner.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrer les destinations">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Tout découvrir</button>
+          <button class="filter-button" type="button" data-filter="medina" aria-pressed="false">Médinas</button>
+          <button class="filter-button" type="button" data-filter="nature" aria-pressed="false">Nature</button>
+          <button class="filter-button" type="button" data-filter="heritage" aria-pressed="false">Patrimoine</button>
+          <button class="filter-button" type="button" data-filter="coast" aria-pressed="false">Bord de mer</button>
+        </div>
+        <div class="destination-grid">
+          <article class="destination-card" tabindex="0" data-stay="marrakech" data-category="medina heritage" data-name="Marrakech" data-detail="Derrière ses remparts ocres, Marrakech mêle jardins paisibles, palais ciselés et places qui s’animent à la tombée du jour. Perdez-vous dans le souk, puis trouvez un coin d’ombre dans un riad. Le meilleur moment pour découvrir la place Jemaa el-Fna ? Juste avant le coucher du soleil." data-tip="À ne pas manquer : les jardins historiques et la médina classée au patrimoine mondial.">
+            <div class="destination-image image-marrakech" role="img" aria-label="Architecture et palmiers à Marrakech"></div>
+            <span class="card-number">01 / LA VILLE OCRE</span>
+            <button class="card-open" type="button" aria-label="En savoir plus sur Marrakech">↗</button>
+            <div class="card-content"><div class="card-type">Médina · jardins · artisanat</div><h3>Marrakech</h3><p>Une ville qui ne dort jamais vraiment, et qui se découvre au détour d’une ruelle.</p></div>
+          </article>
+          <article class="destination-card" data-category="medina heritage" data-name="Fès" data-detail="Fondée au IXᵉ siècle, Fès abrite l’une des plus anciennes médinas du monde. Ici, le travail du cuir, du cuivre et de la céramique continue dans les ateliers des familles d’artisans. Un guide local vous aidera à en découvrir les ruelles, les savoir-faire et les belles adresses cachées." data-tip="À vivre : une promenade dans Fès el-Bali avec un guide de la médina." data-credit="Timothy A. Gonsalves" data-source="https://commons.wikimedia.org/wiki/File:Bab_Bou_Jeloud_Frame_Minaret_Fes_Nov25_A7CR_09127-8_HDR3.jpg" data-license="https://creativecommons.org/licenses/by-sa/4.0/">
+            <div class="destination-image image-fes" role="img" aria-label="Toits et ruelles de la médina de Fès"></div>
+            <span class="card-number">02 / LA MÉMOIRE VIVANTE</span>
+            <button class="card-open" type="button" aria-label="En savoir plus sur Fès">↗</button>
+            <div class="card-content"><div class="card-type">Histoire · médina · artisanat</div><h3>Fès</h3><p>Un dédale d’histoire où les gestes anciens ont encore la parole.</p></div>
+          </article>
+          <article class="destination-card" data-category="nature" data-name="Le Sahara" data-detail="À l’est du Maroc, les dunes de l’Erg Chebbi changent de couleur avec le soleil. Dans la région de Merzouga, partez avec un guide local et privilégiez un hébergement respectueux du désert. Une nuit sous les étoiles, c’est aussi l’occasion d’écouter les histoires et la musique des communautés amazighes." data-tip="À prévoir : une excursion responsable avec un guide local et une nuit en campement." data-credit="Bjørn Christian Tørrissen" data-source="https://commons.wikimedia.org/wiki/File:Merzouga_Dunes_2011.jpg" data-license="https://creativecommons.org/licenses/by-sa/3.0/">
+            <div class="destination-image image-desert" role="img" aria-label="Dunes de sable dans le désert marocain"></div>
+            <span class="card-number">03 / LES GRANDS ESPACES</span>
+            <button class="card-open" type="button" aria-label="En savoir plus sur le Sahara">↗</button>
+            <div class="card-content"><div class="card-type">Désert · ciel étoilé · rencontre</div><h3>Le Sahara</h3><p>Le silence doré des dunes, et le temps de regarder le ciel autrement.</p></div>
+          </article>
+          <article class="destination-card" data-category="medina heritage" data-name="Chefchaouen" data-detail="Au cœur du Rif, Chefchaouen se dévoile au rythme tranquille de ses escaliers bleu indigo. Prenez le temps de rencontrer les artisans, de goûter au fromage de chèvre de la région et de marcher sur les sentiers des montagnes alentour." data-tip="À explorer : les sentiers du parc national de Talassemtane, tout proche." data-credit="Badr Rachadi" data-source="https://commons.wikimedia.org/wiki/File:Chefchaouen-the-blue-city-of-morocco-with-palm-trees-and-the-mountain-view-in-the-backrgound.jpg" data-license="https://creativecommons.org/licenses/by-sa/4.0/">
+            <div class="destination-image image-chefchaouen" role="img" aria-label="Ruelle bleue de Chefchaouen"></div>
+            <span class="card-number">04 / LE RIF BLEU</span>
+            <button class="card-open" type="button" aria-label="En savoir plus sur Chefchaouen">↗</button>
+            <div class="card-content"><div class="card-type">Montagne · artisanat · douceur de vivre</div><h3>Chefchaouen</h3><p>Un bleu de montagne, des escaliers à explorer, un rythme à part.</p></div>
+          </article>
+          <article class="destination-card" data-category="heritage" data-name="Aït-ben-Haddou" data-detail="Au pied du Haut Atlas, cet ancien ksar en terre crue domine la vallée de l’Ounila. Maisons, passages et murailles rappellent l’époque des caravanes transsahariennes. Partez tôt pour apprécier les lieux dans le calme et découvrir ce patrimoine accompagné d’un habitant." data-tip="Classé au patrimoine mondial de l’UNESCO : découvrez le site avec un guide de la région." data-credit="Petar Milošević" data-source="https://commons.wikimedia.org/wiki/File:Ksar_A%C3%AFt_Benhaddou,_Marocco_(%D8%A3%D9%8A%D8%AA_%D8%A8%D9%86_%D8%AD%D8%AF%D9%88%D8%8C_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8,_%E2%B4%B0%E2%B5%A2%E2%B5%9C_%E2%B5%83%E2%B4%B0%E4%B4%B7%E4%B7%E2%B5%D5%93).jpg" data-license="https://creativecommons.org/licenses/by-sa/4.0/">
+            <div class="destination-image image-architecture" role="img" aria-label="Kasbah en terre dans le sud du Maroc"></div>
+            <span class="card-number">05 / SUR LA ROUTE DES CARAVANES</span>
+            <button class="card-open" type="button" aria-label="En savoir plus sur Aït-ben-Haddou">↗</button>
+            <div class="card-content"><div class="card-type">Architecture · histoire · Atlas</div><h3>Aït-ben-Haddou</h3><p>La terre raconte ici le passage des caravanes et le fil du temps.</p></div>
+          </article>
+          <article class="destination-card" data-category="coast nature" data-name="Essaouira" data-detail="Sur la côte atlantique, Essaouira mêle maisons blanchies à la chaux, portes bleues et musique gnaoua. Sur le port, les bateaux rentrent dans la lumière du soir ; dans la médina, les artisans du thuya font vivre un savoir-faire singulier. Ici, le vent donne le tempo." data-tip="Le bon moment : en juin, le Festival Gnaoua fait vibrer la ville." data-credit="Holger Uwe Schmitt" data-source="https://commons.wikimedia.org/wiki/File:%22Ein_bemerkenswertes_historisches_Denkmal%22._16.jpg" data-license="https://creativecommons.org/licenses/by-sa/4.0/">
+            <div class="destination-image image-coast" role="img" aria-label="Côte et lumière de l’Atlantique marocain"></div>
+            <span class="card-number">06 / L’ATLANTIQUE EN MUSIQUE</span>
+            <button class="card-open" type="button" aria-label="En savoir plus sur Essaouira">↗</button>
+            <div class="card-content"><div class="card-type">Océan · musique · médina</div><h3>Essaouira</h3><p>Un port ouvert sur l’Atlantique, au son des vagues et des guembris.</p></div>
+          </article>
+          <article class="destination-card" data-category="medina heritage coast" data-name="La médina de Rabat" data-detail="À l’embouchure du Bouregreg, la médina de Rabat mène jusqu’à la Kasbah des Oudayas et ses ruelles blanchies à la chaux. Prenez le temps de flâner dans les souks, de découvrir le jardin andalou et de regarder le fleuve rejoindre l’Atlantique. La ville historique de Rabat est inscrite au patrimoine mondial de l’UNESCO." data-tip="À ne pas manquer : les ruelles de la Kasbah des Oudayas et le panorama sur le Bouregreg." data-credit="Shaftshadowy" data-source="https://commons.wikimedia.org/?curid=48616362" data-license="https://creativecommons.org/licenses/by-sa/4.0/">
+            <div class="destination-image image-rabat" role="img" aria-label="La Kasbah des Oudayas, dans la médina de Rabat"></div>
+            <span class="card-number">07 / LA CAPITALE ATLANTIQUE</span>
+            <button class="card-open" type="button" aria-label="En savoir plus sur la médina de Rabat">↗</button>
+            <div class="card-content"><div class="card-type">Médina · patrimoine · Atlantique</div><h3>Rabat</h3><p>Des ruelles historiques au bord du fleuve, la capitale se dévoile au fil de l’eau.</p></div>
+          </article>
+          <article class="destination-card" data-category="heritage" data-name="La tour Hassan" data-detail="Emblème de Rabat, la tour Hassan est le minaret inachevé d’une grande mosquée dont la construction débuta au XIIᵉ siècle sous le règne du sultan almohade Yacoub al-Mansour. Ses colonnes de pierre et sa silhouette ocre témoignent encore de l’ambition du projet. Elle fait partie du site historique de Rabat, inscrit au patrimoine mondial de l’UNESCO." data-tip="À découvrir sur place : les vestiges de la mosquée et le mausolée Mohammed-V, juste en face." data-credit="Petar Milošević" data-source="https://commons.wikimedia.org/?curid=153967091" data-license="https://creativecommons.org/licenses/by-sa/4.0/">
+            <div class="destination-image image-hassan" role="img" aria-label="La tour Hassan, monument historique de Rabat"></div>
+            <span class="card-number">08 / L’EMBLÈME DE RABAT</span>
+            <button class="card-open" type="button" aria-label="En savoir plus sur la tour Hassan">↗</button>
+            <div class="card-content"><div class="card-type">Monument · architecture · histoire</div><h3>La tour Hassan</h3><p>Un grand projet almohade inachevé, devenu l’un des symboles de la capitale.</p></div>
+          </article>
+          <article class="destination-card" data-category="coast heritage" data-name="Casablanca" data-detail="Plus grande ville du Maroc, Casablanca conjugue énergie urbaine, architecture Art déco et horizon atlantique. La mosquée Hassan-II, dressée face à l’océan, est l’un de ses monuments emblématiques. Explorez aussi les quartiers du centre-ville, leurs façades historiques et la Corniche d’Aïn Diab." data-tip="À découvrir : la mosquée Hassan-II, la place Mohammed-V et les façades Art déco du centre-ville." data-credit="Milamber's portfolio" data-source="https://commons.wikimedia.org/wiki/File:Sunshine_on_mosque_Hassan_II_in_Casablanca,_Morocco_-_Flickr_-_Milamber%27s_portfolio.jpg" data-license="https://creativecommons.org/licenses/by/2.0/">
+            <div class="destination-image image-casablanca" role="img" aria-label="La mosquée Hassan-II au lever du soleil à Casablanca"></div>
+            <span class="card-number">09 / L’ATLANTIQUE URBAIN</span>
+            <button class="card-open" type="button" aria-label="En savoir plus sur Casablanca">↗</button>
+            <div class="card-content"><div class="card-type">Océan · architecture · ville</div><h3>Casablanca</h3><p>Une métropole vivante entre héritage Art déco et immensité atlantique.</p></div>
+          </article>
+          <p class="empty-state" aria-live="polite">Aucune escale dans cette catégorie pour le moment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="heritage" id="histoire" aria-labelledby="heritage-title">
+      <div class="wrap heritage-grid">
+        <div class="heritage-photo">
+          <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1100&q=85" alt="Architecture marocaine et détails sculptés d’un monument historique" loading="lazy">
+          <div class="photo-caption"><span>Des siècles en héritage</span><p>Une architecture façonnée par les rencontres et le temps.</p></div>
+        </div>
+        <div class="heritage-copy">
+          <p class="section-label">Les pages d'une longue histoire</p>
+          <h2 class="section-heading" id="heritage-title">Une histoire qui <em>se raconte à ciel ouvert.</em></h2>
+          <p class="heritage-lede">Des premières cités aux dynasties des grandes villes impériales, le Maroc a grandi au fil des routes, des échanges et des cultures. Son histoire n’est pas rangée dans les musées : elle habite toujours les lieux.</p>
+          <div class="timeline">
+            <a class="timeline-item timeline-link" href="histoire.html#premieres-dynasties"><span class="timeline-year">VIIIᵉ s.</span><div><h3>Les premières dynasties</h3><p>Fès est fondée et devient un foyer de savoir, d’art et d’échanges. Lire l’histoire du Maroc ↗</p></div></a>
+            <a class="timeline-item timeline-link" href="histoire.html#age-grandes-cites"><span class="timeline-year">XIIᵉ s.</span><div><h3>L’âge des grandes cités</h3><p>Marrakech rayonne et les routes relient le Maghreb à l’Afrique subsaharienne. Lire l’histoire du Maroc ↗</p></div></a>
+            <a class="timeline-item timeline-link" href="histoire.html#patrimoine-vivant"><span class="timeline-year">Aujourd’hui</span><div><h3>Un patrimoine vivant</h3><p>Artisans, musiciens et habitants transmettent chaque jour des savoir-faire. Lire l’histoire du Maroc ↗</p></div></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="craft" id="savoir-faire" aria-labelledby="craft-title">
+      <div class="wrap">
+        <div class="craft-header">
+          <div><p class="section-label">L’art de faire, et de transmettre</p><h2 class="section-heading" id="craft-title">Des gestes qui ont une âme.</h2></div>
+          <p class="section-description">Le patrimoine marocain se touche, s’écoute et se partage. Il vit dans les ateliers, autour d’une table et au rythme de la musique.</p>
+        </div>
+        <div class="craft-grid">
+          <article class="craft-item">
+            <figure class="craft-figure">
+              <a href="https://commons.wikimedia.org/wiki/File:Zellige_factory-24116015119.jpg" target="_blank" rel="noopener noreferrer"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Zellige_factory-24116015119.jpg/960px-Zellige_factory-24116015119.jpg" alt="Un artisan taille des carreaux pour fabriquer une mosaïque de zellige à Fès" loading="lazy"></a>
+              <figcaption>Photo : Dan Lundberg · <a href="https://commons.wikimedia.org/wiki/File:Zellige_factory-24116015119.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a></figcaption>
+            </figure>
+            <span class="craft-icon" aria-hidden="true">◈</span><h3>La terre & le zellige</h3><p>Une mosaïque façonnée à la main, pièce après pièce. Chaque motif raconte une rencontre entre patience et géométrie.</p>
+          </article>
+          <article class="craft-item">
+            <figure class="craft-figure">
+              <a href="https://commons.wikimedia.org/wiki/File:Loom_assoc_fem_Souss-Massa_NP.jpg" target="_blank" rel="noopener noreferrer"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Loom_assoc_fem_Souss-Massa_NP.jpg/960px-Loom_assoc_fem_Souss-Massa_NP.jpg" alt="Une artisane tisse sur un métier dans une association de Souss-Massa" loading="lazy"></a>
+              <figcaption>Photo : Parc National de Souss-Massa · <a href="https://commons.wikimedia.org/wiki/File:Loom_assoc_fem_Souss-Massa_NP.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></figcaption>
+            </figure>
+            <span class="craft-icon" aria-hidden="true">⌁</span><h3>Le tapis & le tissage</h3><p>Dans les montagnes comme dans les villes, les motifs et les couleurs gardent la mémoire des familles.</p>
+          </article>
+          <article class="craft-item">
+            <figure class="craft-figure">
+              <a href="https://commons.wikimedia.org/wiki/File:Majid-bekkas_DSC04677.jpg" target="_blank" rel="noopener noreferrer"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/Majid-bekkas_DSC04677.jpg" alt="Le musicien marocain Majid Bekkas en concert avec Ibrahim Electric à Aarhus" loading="lazy"></a>
+              <figcaption>Photo : Hreinn Gudlaugsson · <a href="https://commons.wikimedia.org/wiki/File:Majid-bekkas_DSC04677.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+            </figure>
+            <span class="craft-icon" aria-hidden="true">♫</span><h3>Le son & la fête</h3><p>Du chaâbi à la musique gnaoua, les rythmes circulent, rassemblent et donnent au Maroc sa voix.</p>
+          </article>
+          <article class="craft-item">
+            <figure class="craft-figure">
+              <a href="https://commons.wikimedia.org/wiki/File:Mint_tea_(14823416550).jpg" target="_blank" rel="noopener noreferrer"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Mint_tea_%2814823416550%29.jpg/960px-Mint_tea_%2814823416550%29.jpg" alt="Un serveur en tenue traditionnelle sert le thé à la menthe à Tanger" loading="lazy"></a>
+              <figcaption>Photo : katiebordner · <a href="https://commons.wikimedia.org/wiki/File:Mint_tea_(14823416550).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></figcaption>
+            </figure>
+            <span class="craft-icon" aria-hidden="true">✳</span><h3>Le thé & l’accueil</h3><p>Un thé versé de haut, un verre tendu : parfois, il suffit d’une invitation pour que le voyage commence.</p>
+          </article>
+        </div>
+        <article class="art-venue">
+          <div class="art-venue-visual" role="img" aria-label="Composition graphique inspirée de l’art contemporain marocain">
+            <span class="art-venue-mark" aria-hidden="true">VDA</span>
+            <span class="art-venue-caption" aria-hidden="true">CASABLANCA · ART & CULTURE</span>
+          </div>
+          <div class="art-venue-copy">
+            <p class="section-label">Une escale artistique à Casablanca</p>
+            <h3>La Villa des Arts</h3>
+            <p>Dans cette villa devenue lieu culturel, les expositions et les rencontres font découvrir la création moderne et contemporaine marocaine. Une autre porte d’entrée pour explorer l’art du pays, au cœur de Casablanca.</p>
+            <div class="art-venue-tags" aria-label="À découvrir"><span>Expositions</span><span>Art contemporain</span><span>Casablanca</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing" id="carnet">
+      <div class="wrap">
+        <p class="section-label">À vous de continuer l’histoire</p>
+        <h2>Venez pour le jeu.<br>Repartez avec <em>le Maroc.</em></h2>
+        <p>Une médina à retrouver, un thé à partager, un coucher de soleil qui s’attarde. Préparez-vous à garder un peu du Maroc avec vous.</p>
+        <a class="button-primary" href="#escales">Choisir ma prochaine escale <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span class="footer-brand">Maroc, terre de rencontres.</span>
+      <span class="footer-copy">Un carnet pour voyager autrement · 2030</span>
+      <span class="footer-note">Un projet éditorial indépendant, conçu pour les voyageurs.</span>
+    </div>
+  </footer>
+
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description">
+    <div class="modal-panel">
+      <button class="modal-close" type="button" aria-label="Fermer">×</button>
+      <p class="section-label">Une escale à découvrir</p>
+      <h2 id="modal-title"></h2>
+      <p id="modal-description"></p>
+      <section class="stay-section" aria-labelledby="stay-heading">
+        <h3 class="stay-heading" id="stay-heading">Où séjourner</h3>
+        <p class="stay-intro">Une sélection indicative d’adresses dans la ville ou à proximité.</p>
+        <div class="stay-list"></div>
+        <p class="stay-attribution">Adresses issues d’<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>. Vérifiez les coordonnées et disponibilités avant réservation.</p>
+      </section>
+      <div class="modal-tip"></div>
+      <p class="modal-credit" hidden></p>
+    </div>
+  </div>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-button");
+    const destinationCards = document.querySelectorAll(".destination-card");
+    const emptyState = document.querySelector(".empty-state");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const category = button.dataset.filter;
+        let visibleCount = 0;
+        filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        destinationCards.forEach((card) => {
+          const visible = category === "all" || card.dataset.category.split(" ").includes(category);
+          card.hidden = !visible;
+          if (visible) visibleCount += 1;
+        });
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      });
+    });
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".nav-links");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Ouvrir le menu" : "Fermer le menu");
+      navigation.classList.toggle("is-open", !isOpen);
+    });
+    navigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+      });
+    });
+
+    const modal = document.querySelector(".modal");
+    const modalTitle = document.querySelector("#modal-title");
+    const modalDescription = document.querySelector("#modal-description");
+    const modalTip = document.querySelector(".modal-tip");
+    const modalCredit = document.querySelector(".modal-credit");
+    const stayList = document.querySelector(".stay-list");
+    const modalClose = document.querySelector(".modal-close");
+    let lastFocusedElement;
+
+    const staysByDestination = {
+      "Marrakech": [
+        { name: "Riad Kniza", address: "Derb El Hotel, Bab Doukkala, médina, 40030", mapQuery: "Riad Kniza, Marrakech" },
+        { name: "Riad Yasmine", address: "209 Rue Ank Jemel, Derb Lalla Aouich, 40000", mapQuery: "Riad Yasmine, Marrakech" }
+      ],
+      "Fès": [
+        { name: "Riad Fes", address: "Rue Zarbtana, Sidi Ahmed Chaoui, Fès-Médina, 30110", mapQuery: "Riad Fes, Fes" },
+        { name: "Riad Laaroussa", address: "Derb Labchara, Sidi Ahmed Chaoui, 30110", mapQuery: "Riad Laaroussa, Fes" }
+      ],
+      "Le Sahara": [
+        { name: "Kasbah Kanz Erremal", address: "RP7111, Merzouga, 55202", mapQuery: "Kasbah Kanz Erremal, Merzouga", phone: "+212 5 35 57 84 82", email: "info@kanzerremal.com", website: "https://www.kanzerremal.com" },
+        { name: "Nomad Palace Hotel", address: "RR702, Ksar Tanamouste, Merzouga", mapQuery: "Nomad Palace Hotel, Merzouga", website: "https://www.hotelnomadpalace.com/" }
+      ],
+      "Chefchaouen": [
+        { name: "Hotel Parador", address: "Rue Debnat Al Majzen, 91000", mapQuery: "Hotel Parador, Chefchaouen", phone: "+212 5 39 98 63 24", email: "parador@hotel-parador.com" },
+        { name: "Hôtel Chefchaouen", address: "Rue Akbat Znika, 91000", mapQuery: "Hotel Chefchaouen, Chefchaouen", phone: "+212 5 39 98 68 24", email: "hotel.chefchaouen20@gmail.com" }
+      ],
+      "Aït-ben-Haddou": [
+        { name: "L’Oasis Dor Ait Ben Haddou", address: "RP1506, secteur du Ksar, Tabouraht, 45122", mapQuery: "L'Oasis Dor Ait Ben Haddou" },
+        { name: "Hotel Restaurant Ksar Aït Ben Haddou", address: "RP1506, secteur du Ksar, Tabouraht, 45122", mapQuery: "Hotel Restaurant Ksar Ait Ben Haddou" }
+      ],
+      "Essaouira": [
+        { name: "Riad Chbanate", address: "179 Rue Chbanat, médina, 44000", mapQuery: "Riad Chbanate, Essaouira" },
+        { name: "Hôtel Riad Mimouna", address: "Rue Touahen, médina, 44100", mapQuery: "Hotel Riad Mimouna, Essaouira", website: "http://www.hotelriad-mimouna.com/" }
+      ],
+      "La médina de Rabat": [
+        { name: "Riad Kalaa", address: "Zanqat Sidi Qacem, médina, 10030", mapQuery: "Riad Kalaa, Rabat", phone: "+212 6 61 15 56 58", website: "https://rabatriads.com/Riads/Riad_Kalaa/Presentation" },
+        { name: "Hôtel Rabat", address: "Avenue Chellah, 10042", mapQuery: "Hotel Rabat, Avenue Chellah" }
+      ],
+      "La tour Hassan": [
+        { name: "Riad Kalaa", address: "Zanqat Sidi Qacem, médina, 10030", mapQuery: "Riad Kalaa, Rabat", phone: "+212 6 61 15 56 58", website: "https://rabatriads.com/Riads/Riad_Kalaa/Presentation" },
+        { name: "Hôtel Rabat", address: "Avenue Chellah, 10042", mapQuery: "Hotel Rabat, Avenue Chellah" }
+      ],
+      "Casablanca": [
+        { name: "Hôtel Central", address: "20 Place Ahmad el Bidaoui, ancienne médina, 20004", mapQuery: "Hotel Central, 20 Place Ahmad el Bidaoui, Casablanca" },
+        { name: "Melliber Appart Hotel", address: "138 Rue de Tiznit, 20040", mapQuery: "Melliber Appart Hotel, Casablanca", phone: "+212 5 22 49 64 96", email: "contact@melliber-apparthotel.com", website: "https://www.melliber-apparthotel.com/" }
+      ]
+    };
+
+    function createStayCard(stay) {
+      const article = document.createElement("article");
+      article.className = "stay-card";
+      const heading = document.createElement("h4");
+      heading.textContent = stay.name;
+      const address = document.createElement("p");
+      address.className = "stay-address";
+      address.textContent = stay.address;
+      article.append(heading, address);
+
+      if (stay.phone || stay.email) {
+        const contacts = document.createElement("div");
+        contacts.className = "stay-contact";
+        if (stay.phone) {
+          const phoneLink = document.createElement("a");
+          phoneLink.href = "tel:" + stay.phone.replace(/[^\d+]/g, "");
+          phoneLink.textContent = "Tél. " + stay.phone;
+          contacts.append(phoneLink);
+        }
+        if (stay.email) {
+          const emailLink = document.createElement("a");
+          emailLink.href = "mailto:" + stay.email;
+          emailLink.textContent = stay.email;
+          contacts.append(emailLink);
+        }
+        article.append(contacts);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "stay-actions";
+      const mapLink = document.createElement("a");
+      mapLink.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(stay.mapQuery);
+      mapLink.target = "_blank";
+      mapLink.rel = "noopener noreferrer";
+      mapLink.textContent = "Carte & itinéraire";
+      actions.append(mapLink);
+      if (stay.website) {
+        const websiteLink = document.createElement("a");
+        websiteLink.href = stay.website;
+        websiteLink.target = "_blank";
+        websiteLink.rel = "noopener noreferrer";
+        websiteLink.textContent = "Site de l’établissement";
+        actions.append(websiteLink);
+      }
+      article.append(actions);
+      return article;
+    }
+
+    function openDestination(card, trigger) {
+      lastFocusedElement = trigger;
+      modalTitle.textContent = card.dataset.name;
+      modalDescription.textContent = card.dataset.detail;
+      modalTip.textContent = card.dataset.tip;
+      stayList.replaceChildren(...(staysByDestination[card.dataset.name] || []).map(createStayCard));
+      modalCredit.replaceChildren();
+      if (card.dataset.credit) {
+        const sourceLink = document.createElement("a");
+        sourceLink.href = card.dataset.name === "Aït-ben-Haddou" ? "https://commons.wikimedia.org/?curid=152670629" : card.dataset.source;
+        sourceLink.target = "_blank";
+        sourceLink.rel = "noopener noreferrer";
+        sourceLink.textContent = "Wikimedia Commons";
+        const licenseLink = document.createElement("a");
+        licenseLink.href = card.dataset.license;
+        licenseLink.target = "_blank";
+        licenseLink.rel = "noopener noreferrer";
+        licenseLink.textContent = card.dataset.license.endsWith("/2.0/") ? "CC BY 2.0" : card.dataset.license.includes("by-sa/3.0") ? "CC BY-SA 3.0" : "CC BY-SA 4.0";
+        modalCredit.append("Photo : " + card.dataset.credit + " / ", sourceLink, " · ", licenseLink);
+        modalCredit.hidden = false;
+      } else {
+        modalCredit.hidden = true;
+      }
+      modal.classList.add("is-open");
+      document.body.classList.add("modal-open");
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      document.body.classList.remove("modal-open");
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    destinationCards.forEach((card) => {
+      card.tabIndex = 0;
+      card.setAttribute("aria-label", "Afficher la fiche et les hébergements recommandés pour " + card.dataset.name);
+      card.addEventListener("click", (event) => {
+        if (event.target.closest("button, a")) return;
+        openDestination(card, card);
+      });
+      card.addEventListener("keydown", (event) => {
+        if (event.target === card && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          openDestination(card, card);
+        }
+      });
+      card.querySelector(".card-open").addEventListener("click", (event) => {
+        event.stopPropagation();
+        openDestination(card, event.currentTarget);
+      });
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+    });
+  </script>
+</body>
+</html>
